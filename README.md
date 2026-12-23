@@ -20,9 +20,9 @@ Aplikasi web interaktif bergaya *modern gov-tech dashboard* yang menyajikan pera
 
 | Atribut | Keterangan |
 | :--- | :--- |
-| **Nama Mahasiswa** | `[Isi Nama Lengkap]` |
-| **NIM** | `[Isi NIM]` |
-| **Program Studi / Kelas** | `[Isi Program Studi / Kelas]` |
+| **Nama Mahasiswa** | `Risky farel wijaya` |
+| **NIM** | `2509116066` |
+| **Program Studi / Kelas** | `Sistem Informasi B` |
 | **Mata Kuliah** | Enterprise Architecture (UAS) |
 | **Studi Kasus** | Pemerintah Kota Samarinda, Provinsi Kalimantan Timur |
 
