@@ -16,7 +16,6 @@ Aplikasi web interaktif bergaya *modern gov-tech dashboard* yang menyajikan pera
 
 ## Identitas Akademik
 
-> *Silakan sesuaikan baris berikut dengan identitas mahasiswa sebelum pengumpulan UAS.*
 
 | Atribut | Keterangan |
 | :--- | :--- |
