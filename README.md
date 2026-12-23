@@ -92,7 +92,6 @@ Perancangan ini menerapkan siklus **TOGAF ADM (Preliminary & Phase A–F)** yang
 └── vite.config.ts                    # Konfigurasi Vite (base: './' untuk kompatibilitas GitHub Pages)
 ```
 
-> **Kemudahan Revisi:** Seluruh konten EA dipisahkan dari komponen antarmuka ke dalam berkas JSON pada `src/data/`. Perubahan data OPD, jumlah aplikasi, gap, milestone, atau adaptasi ke pemerintah kabupaten/kota lain cukup dilakukan pada file JSON terkait tanpa mengubah kode tampilan.
 
 ---
 
