@@ -1,0 +1,339 @@
+{
+  "sectionSummary": "Analisis kesenjangan (Gap Analysis) antara kondisi As-Is dan target To-Be pada 4 domain arsitektur, diikuti Roadmap implementasi bertahap periode 2026–2030.",
+  "gaps": [
+    {
+      "id": "GAP-B01",
+      "domain": "Bisnis",
+      "component": "Orkestrasi Layanan Publik & MPP",
+      "asIs": "Alur layanan antar OPD (kependudukan, perizinan, pajak) masih berjalan terpisah dengan permintaan berkas fisik berulang.",
+      "toBe": "Proses bisnis end-to-end berbasis peristiwa kehidupan (life-event) dan rekomendasi teknis digital terpadu di MPP.",
+      "gap": "Belum adanya peta proses bisnis lintas OPD (cross-functional SOP) yang mengikat SLA bersama.",
+      "priority": "Tinggi",
+      "roadmapPhaseId": "phase-1",
+      "roadmapPhaseLabel": "Fase 1 (2026–2027)",
+      "recommendation": "Tetapkan SOP terpadu lintas OPD berbasis Peraturan Wali Kota dan integrasikan antrean serta pelacakan status layanan MPP."
+    },
+    {
+      "id": "GAP-B02",
+      "domain": "Bisnis",
+      "component": "Tata Kelola Belanja TIK & Clearance Aplikasi",
+      "asIs": "Beberapa OPD masih berpotensi mengusulkan aplikasi sektoral sendiri tanpa tinjauan arsitektur terpusat.",
+      "toBe": "Mekanisme clearance teknis wajib oleh Diskominfo & Bapperida selaras Arsitektur SPBE sebelum penganggaran.",
+      "gap": "Fungsi pengendalian portofolio aplikasi & pengawasan duplikasi belanja TIK belum optimal.",
+      "priority": "Tinggi",
+      "roadmapPhaseId": "phase-1",
+      "roadmapPhaseLabel": "Fase 1 (2026–2027)",
+      "recommendation": "Integrasikan verifikasi clearance SPBE pada tahapan penyusunan Renja/RKPD bersama Bapperida dan Inspektorat."
+    },
+    {
+      "id": "GAP-B03",
+      "domain": "Bisnis",
+      "component": "Pengawasan & Evaluasi Kinerja Digital",
+      "asIs": "Pengumpulan bukti dukung audit Inspektorat dan evaluasi kinerja OPD masih banyak dilakukan secara manual.",
+      "toBe": "Continuous auditing berbasis akses baca terotorisasi dan pemantauan TLHP secara real-time.",
+      "gap": "Proses bisnis pengawasan belum terhubung langsung dengan keluaran sistem perencanaan, keuangan, dan e-office.",
+      "priority": "Sedang",
+      "roadmapPhaseId": "phase-3",
+      "roadmapPhaseLabel": "Fase 3 (2028–2029)",
+      "recommendation": "Standardisasi alur kerja SIMWAS Inspektorat dan integrasikan akses audit trail dari SIPD-RI serta SRIKANDI."
+    },
+    {
+      "id": "GAP-D01",
+      "domain": "Data",
+      "component": "Interoperabilitas Master Data & NIK",
+      "asIs": "Pemanfaatan NIK sebagai referensi tunggal baru berjalan di sebagian layanan; masih terjadi input ulang identitas warga.",
+      "toBe": "NIK menjadi Single Source of Truth dengan layanan validasi API otomatis bagi seluruh OPD yang berwenang.",
+      "gap": "Belum tersedianya skema pertukaran data terpusat dan perjanjian kerja sama akses data yang seragam antar OPD.",
+      "priority": "Tinggi",
+      "roadmapPhaseId": "phase-2",
+      "roadmapPhaseLabel": "Fase 2 (2027–2028)",
+      "recommendation": "Perluas PKS pemanfaatan data kependudukan dan sediakan layanan validasi NIK terenkripsi melalui SPLP Kota Samarinda."
+    },
+    {
+      "id": "GAP-D02",
+      "domain": "Data",
+      "component": "Standarisasi Metadata & Satu Data Daerah",
+      "asIs": "Dataset OPD pada portal data masih banyak berformat dokumen statis (PDF/XLSX) dengan kode referensi berbeda.",
+      "toBe": "Katalog Satu Data machine-readable (JSON/CSV/API) dengan metadata standar Walidata dan kode referensi seragam.",
+      "gap": "Kualitas metadata, frekuensi pemutakhiran otomatis, dan peran Produsen Data di setiap OPD belum merata.",
+      "priority": "Tinggi",
+      "roadmapPhaseId": "phase-2",
+      "roadmapPhaseLabel": "Fase 2 (2027–2028)",
+      "recommendation": "Implementasikan harvesting API otomatis dari sistem OPD ke Portal Satu Data disertai pembinaan Produsen Data."
+    },
+    {
+      "id": "GAP-D03",
+      "domain": "Data",
+      "component": "Integrasi Data Spasial (GIS / Satu Peta)",
+      "asIs": "Peta RDTR, persil PBB, serta titik rawan banjir dikelola terpisah dengan format dan proyeksi peta tidak seragam.",
+      "toBe": "Geoportal Satu Peta Kota Samarinda (OGC WMS/WFS) yang dikonsumsi langsung oleh perizinan, pajak, dan Command Center.",
+      "gap": "Ketiadaan repositori spasial bersama dan standar lapisan peta tematik lintas dinas teknis.",
+      "priority": "Sedang",
+      "roadmapPhaseId": "phase-2",
+      "roadmapPhaseLabel": "Fase 2 (2027–2028)",
+      "recommendation": "Bangun basis data PostGIS terpusat di Diskominfo/Bapperida dan publikasikan layanan peta standar untuk DPMPTSP & Bapenda."
+    },
+    {
+      "id": "GAP-A01",
+      "domain": "Aplikasi",
+      "component": "Sistem Penghubung Layanan (SPLP) & SSO",
+      "asIs": "Belum ada API Gateway daerah dan Single Sign-On; warga & ASN harus mengelola banyak akun terpisah.",
+      "toBe": "SPLP Kota Samarinda sebagai hub integrasi API serta IAM SSO tunggal untuk seluruh ASN dan warga.",
+      "gap": "Absennya platform integrasi bersama menyebabkan integrasi point-to-point yang rapuh dan mahal.",
+      "priority": "Tinggi",
+      "roadmapPhaseId": "phase-2",
+      "roadmapPhaseLabel": "Fase 2 (2027–2028)",
+      "recommendation": "Deploy API Gateway & Keycloak/IAM SSO terpusat sebagai prasyarat wajib seluruh aplikasi baru dan migrasi aplikasi lama."
+    },
+    {
+      "id": "GAP-A02",
+      "domain": "Aplikasi",
+      "component": "Fragmentasi Portal & Aplikasi Layanan Publik",
+      "asIs": "Terdapat ~18 aplikasi/kanal operasional yang sebagian tumpang tindih fungsi (website layanan, aduan, perizinan lokal).",
+      "toBe": "Konsolidasi menjadi 11 platform inti dengan Samarinda Super-Portal & MPP Digital sebagai antarmuka tunggal.",
+      "gap": "Tingginya jumlah aplikasi silo meningkatkan biaya pemeliharaan dan membingungkan masyarakat.",
+      "priority": "Tinggi",
+      "roadmapPhaseId": "phase-3",
+      "roadmapPhaseLabel": "Fase 3 (2028–2029)",
+      "recommendation": "Lakukan rasionalisasi aplikasi (retire/merge), migrasikan layanan publik ke Super-Portal, dan adopsi Aplikasi Umum Nasional."
+    },
+    {
+      "id": "GAP-A03",
+      "domain": "Aplikasi",
+      "component": "Executive Command Center & Analitik BI",
+      "asIs": "Pelaporan strategis bagi Wali Kota masih disusun secara manual melalui slide dan spreadsheet terpisah.",
+      "toBe": "Dashboard BI Eksekutif real-time yang memadukan PAD, APBD, perizinan, proyek strategis, dan heatmap aduan.",
+      "gap": "Belum adanya Data Warehouse lintas OPD yang memasok visualisasi indikator kinerja secara otomatis.",
+      "priority": "Sedang",
+      "roadmapPhaseId": "phase-4",
+      "roadmapPhaseLabel": "Fase 4 (2029–2030)",
+      "recommendation": "Bangun pipeline ETL dari SPLP/Satu Data menuju Data Warehouse dan luncurkan Command Center eksekutif."
+    },
+    {
+      "id": "GAP-T01",
+      "domain": "Teknologi",
+      "component": "Konsolidasi Pusat Data & Hybrid Cloud (PDN)",
+      "asIs": "Masih ada server aplikasi tersebar di lingkungan OPD dengan kapasitas, pendinginan, dan keandalan bervariasi.",
+      "toBe": "Konsolidasi penuh ke Pusat Data Daerah tervirtualisasi dan pemanfaatan Pusat Data Nasional (PDN).",
+      "gap": "Fragmentasi infrastruktur menyulitkan standardisasi patch keamanan, skalabilitas, dan efisiensi biaya.",
+      "priority": "Tinggi",
+      "roadmapPhaseId": "phase-1",
+      "roadmapPhaseLabel": "Fase 1 (2026–2027)",
+      "recommendation": "Audit seluruh aset server OPD dan lakukan migrasi bertahap ke klaster virtualisasi Pusat Data Daerah / PDN."
+    },
+    {
+      "id": "GAP-T02",
+      "domain": "Teknologi",
+      "component": "Redundansi Jaringan Intra & SD-WAN",
+      "asIs": "Beberapa titik layanan kecamatan/OPD belum memiliki jalur cadangan fiber optic dan segmentasi intranet penuh.",
+      "toBe": "Jaringan Intra Pemerintah topologi FO Ring dengan failover SD-WAN dan pemantauan kinerja 24/7.",
+      "gap": "Risiko downtime layanan tatap muka jika terjadi putus jaringan pada satu jalur utama.",
+      "priority": "Sedang",
+      "roadmapPhaseId": "phase-1",
+      "roadmapPhaseLabel": "Fase 1 (2026–2027)",
+      "recommendation": "Perluas topologi Fiber Optic Ring antar OPD kunci serta terapkan SD-WAN untuk failover otomatis."
+    },
+    {
+      "id": "GAP-T03",
+      "domain": "Teknologi",
+      "component": "Keamanan Siber Terpadu (WAF, SIEM & DRC)",
+      "asIs": "Log keamanan tersebar lokal, WAF belum menyeluruh, dan simulasi Disaster Recovery (DRC) belum terjadwal rutin.",
+      "toBe": "Proteksi WAF menyeluruh, SIEM terpusat Samarinda CSIRT, backup 3-2-1 immutable, serta uji DRC berkala.",
+      "gap": "Keterbatasan visibilitas ancaman real-time dan potensi pemulihan lambat bila terjadi serangan ransomware/bencana.",
+      "priority": "Tinggi",
+      "roadmapPhaseId": "phase-4",
+      "roadmapPhaseLabel": "Fase 4 (2029–2030)",
+      "recommendation": "Aktifkan SIEM & WAF pada Fase 1–2 lalu matangkan DRC otomatis, sertifikasi SMKI ISO 27001, dan drill CSIRT."
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "phase-1",
+      "phaseNumber": 1,
+      "name": "Fondasi Tata Kelola & Infrastruktur Inti",
+      "horizon": "Jangka Pendek",
+      "years": "2026–2027",
+      "theme": "Governance, Consolidation & Network Backbone",
+      "summary": "Menetapkan regulasi Arsitektur SPBE daerah, kebijakan clearance belanja TIK, konsolidasi awal server OPD ke Pusat Data/PDN, serta penguatan Jaringan Intra Pemerintah.",
+      "milestones": [
+        {
+          "id": "MS-101",
+          "title": "Penetapan Arsitektur & Peta Rencana SPBE Kota Samarinda",
+          "period": "Q2 2026",
+          "leadOpd": "Diskominfo & Bapperida",
+          "deliverable": "Perwali Arsitektur SPBE & SOP Clearance Aplikasi OPD",
+          "linkedGaps": ["GAP-B01", "GAP-B02"],
+          "kpiTarget": "100% usulan belanja TIK melalui clearance SPBE"
+        },
+        {
+          "id": "MS-102",
+          "title": "Audit Aset Aplikasi & Konsolidasi Server ke Pusat Data / PDN",
+          "period": "Q4 2026",
+          "leadOpd": "Diskominfo",
+          "deliverable": "Inventarisasi aplikasi & migrasi 60% beban kerja kritis",
+          "linkedGaps": ["GAP-T01"],
+          "kpiTarget": "Penurunan server terpisah OPD sebesar 60%"
+        },
+        {
+          "id": "MS-103",
+          "title": "Penguatan Jaringan Intra Pemerintah (FO Ring & SD-WAN)",
+          "period": "Q1 2027",
+          "leadOpd": "Diskominfo",
+          "deliverable": "Konektivitas redundan pada 6 OPD inti & MPP",
+          "linkedGaps": ["GAP-T02"],
+          "kpiTarget": "SLA ketersediaan jaringan intra ≥ 99,5%"
+        },
+        {
+          "id": "MS-104",
+          "title": "Implementasi Baseline WAF, Backup 3-2-1 & Penguatan CSIRT",
+          "period": "Q2 2027",
+          "leadOpd": "Diskominfo (CSIRT)",
+          "deliverable": "Proteksi WAF domain utama & SOP backup terotomasi",
+          "linkedGaps": ["GAP-T03"],
+          "kpiTarget": "100% aplikasi publik dilindungi WAF & backup harian"
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "phaseNumber": 2,
+      "name": "Integrasi Satu Data, SPLP & SSO",
+      "horizon": "Jangka Menengah Awal",
+      "years": "2027–2028",
+      "theme": "Interoperability & Single Source of Truth",
+      "summary": "Meluncurkan tulang punggung interoperabilitas SPLP Kota Samarinda, Single Sign-On ASN/Warga, integrasi validasi NIK, dan Geoportal Satu Data.",
+      "milestones": [
+        {
+          "id": "MS-201",
+          "title": "Peluncuran SPLP Kota Samarinda (API Gateway) & Katalog API",
+          "period": "Q3 2027",
+          "leadOpd": "Diskominfo",
+          "deliverable": "Platform API Gateway produksi terhubung SPLP Nasional",
+          "linkedGaps": ["GAP-A01"],
+          "kpiTarget": "Minimal 15 layanan API lintas OPD terdaftar aktif"
+        },
+        {
+          "id": "MS-202",
+          "title": "Implementasi SSO ASN & Federasi Identitas Warga (NIK/IKD)",
+          "period": "Q4 2027",
+          "leadOpd": "Diskominfo & Disdukcapil",
+          "deliverable": "IAM SSO terpusat + PKS integrasi validasi NIK",
+          "linkedGaps": ["GAP-A01", "GAP-D01"],
+          "kpiTarget": "80% aplikasi inti terhubung SSO & verifikasi NIK"
+        },
+        {
+          "id": "MS-203",
+          "title": "Otomasi Portal Satu Data & Standarisasi Metadata OPD",
+          "period": "Q1 2028",
+          "leadOpd": "Diskominfo & Bapperida",
+          "deliverable": "Harvesting API otomatis pada 12 entitas katalog data utama",
+          "linkedGaps": ["GAP-D02"],
+          "kpiTarget": "≥ 85% dataset prioritas tersedia dalam format machine-readable"
+        },
+        {
+          "id": "MS-204",
+          "title": "Pembangunan Geoportal Satu Peta (RDTR, PBB & Drainase)",
+          "period": "Q2 2028",
+          "leadOpd": "Bapperida & Bapenda",
+          "deliverable": "Layanan OGC WMS/WFS terintegrasi dengan perizinan & pajak",
+          "linkedGaps": ["GAP-D03"],
+          "kpiTarget": "Integrasi peta RDTR aktif untuk verifikasi izin DPMPTSP"
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "phaseNumber": 3,
+      "name": "Konsolidasi Aplikasi & Transformasi MPP Digital",
+      "horizon": "Jangka Menengah Lanjut",
+      "years": "2028–2029",
+      "theme": "Citizen-Centric Services & Rationalization",
+      "summary": "Menyatukan layanan warga ke dalam Samarinda Super-Portal & MPP Digital, mengonsolidasikan aplikasi silo, serta mendigitalisasi pengawasan internal.",
+      "milestones": [
+        {
+          "id": "MS-301",
+          "title": "Peluncuran Samarinda Super-Portal & MPP Digital Terpadu",
+          "period": "Q3 2028",
+          "leadOpd": "DPMPTSP & Diskominfo",
+          "deliverable": "Portal layanan satu pintu web & mobile terhubung SSO/SPLP",
+          "linkedGaps": ["GAP-A02", "GAP-B01"],
+          "kpiTarget": "Pengurangan waktu layanan rata-rata sebesar 40%"
+        },
+        {
+          "id": "MS-302",
+          "title": "Integrasi Penuh OSS-RBA, KSWP Pajak & Omnichannel Aduan",
+          "period": "Q4 2028",
+          "leadOpd": "DPMPTSP, Bapenda & Diskominfo",
+          "deliverable": "Cek KSWP otomatis & tiket aduan terpusat 112/SP4N-LAPOR!",
+          "linkedGaps": ["GAP-A02", "GAP-D01"],
+          "kpiTarget": "SLA penyelesaian pengaduan & izin terpantau 100% digital"
+        },
+        {
+          "id": "MS-303",
+          "title": "Rasionalisasi Aplikasi Silo & Adopsi Penuh SRIKANDI / SIPD-RI",
+          "period": "Q1 2029",
+          "leadOpd": "Diskominfo & Seluruh OPD",
+          "deliverable": "Pensiun (decommissioning) aplikasi duplikat (18 → 11 platform)",
+          "linkedGaps": ["GAP-A02"],
+          "kpiTarget": "100% OPD menggunakan SRIKANDI bertanda tangan elektronik"
+        },
+        {
+          "id": "MS-304",
+          "title": "Implementasi SIMWAS / E-Audit Inspektorat Terintegrasi",
+          "period": "Q2 2029",
+          "leadOpd": "Inspektorat",
+          "deliverable": "Modul monitoring TLHP & akses audit read-only lintas sistem",
+          "linkedGaps": ["GAP-B03"],
+          "kpiTarget": "Percepatan penyelesaian tindak lanjut audit ≥ 30%"
+        }
+      ]
+    },
+    {
+      "id": "phase-4",
+      "phaseNumber": 4,
+      "name": "Optimasi Smart City, BI Eksekutif & Ketahanan Siber",
+      "horizon": "Jangka Panjang",
+      "years": "2029–2030",
+      "theme": "Data-Driven Governance & Cyber Resilience",
+      "summary": "Mengoptimalkan pengambilan keputusan berbasis data melalui Command Center/BI, pematangan Disaster Recovery Center, dan sertifikasi tata kelola keamanan informasi.",
+      "milestones": [
+        {
+          "id": "MS-401",
+          "title": "Operasionalisasi Samarinda Executive Command Center (BI)",
+          "period": "Q3 2029",
+          "leadOpd": "Diskominfo & Bapperida",
+          "deliverable": "Data Warehouse & Dashboard Eksekutif Real-Time Wali Kota",
+          "linkedGaps": ["GAP-A03"],
+          "kpiTarget": "Seluruh KPI makro, PAD, APBD & aduan tampil live"
+        },
+        {
+          "id": "MS-402",
+          "title": "Pematangan SIEM 24/7 & Uji Simulasi DRC Tahunan",
+          "period": "Q4 2029",
+          "leadOpd": "Diskominfo (CSIRT)",
+          "deliverable": "DRC aktif-siaga (RPO < 1 jam, RTO < 4 jam) & laporan DR drill",
+          "linkedGaps": ["GAP-T03"],
+          "kpiTarget": "Lulus simulasi pemulihan bencana tanpa kehilangan data kritis"
+        },
+        {
+          "id": "MS-403",
+          "title": "Sertifikasi SMKI ISO/IEC 27001 & Audit Kepatuhan UU PDP",
+          "period": "Q2 2030",
+          "leadOpd": "Diskominfo & Inspektorat",
+          "deliverable": "Sertifikasi ISO 27001 layanan inti & laporan kepatuhan PDP",
+          "linkedGaps": ["GAP-T03"],
+          "kpiTarget": "Zero insiden kebocoran data kritikal"
+        },
+        {
+          "id": "MS-404",
+          "title": "Evaluasi Kematangan SPBE & Pembaruan Siklus TOGAF ADM",
+          "period": "Q4 2030",
+          "leadOpd": "Tim Koordinasi SPBE Samarinda",
+          "deliverable": "Laporan evaluasi indeks SPBE & baseline EA 2031–2035",
+          "linkedGaps": ["GAP-B02", "GAP-A03"],
+          "kpiTarget": "Target predikat Indeks SPBE Sangat Baik / Memuaskan"
+        }
+      ]
+    }
+  ]
+}

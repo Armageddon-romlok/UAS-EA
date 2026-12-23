@@ -1,0 +1,371 @@
+{
+  "sectionSummary": "Bandingkan portofolio aplikasi kondisi saat ini (As-Is) yang masih terfragmentasi/silo dengan arsitektur target (To-Be) yang terkonsolidasi melalui API Gateway (SPLP) dan Single Sign-On (SSO).",
+  "comparisonMetrics": [
+    {
+      "label": "Aplikasi Utama Operasional",
+      "asIsValue": "18 Aplikasi",
+      "toBeValue": "11 Platform",
+      "deltaLabel": "-39% Duplikasi & Silo"
+    },
+    {
+      "label": "Integrasi API Lintas OPD",
+      "asIsValue": "22% Parsial",
+      "toBeValue": "95% via SPLP",
+      "deltaLabel": "+73% Interoperabilitas"
+    },
+    {
+      "label": "Autentikasi Tunggal (SSO)",
+      "asIsValue": "0% (Akun Terpisah)",
+      "toBeValue": "100% SSO ASN & Warga",
+      "deltaLabel": "1 Identitas Digital"
+    },
+    {
+      "label": "Pertukaran Data Manual",
+      "asIsValue": "Tinggi (Excel/Email)",
+      "toBeValue": "Otomatis (Real-time)",
+      "deltaLabel": "Single Source of Truth"
+    }
+  ],
+  "categories": [
+    "Portal Layanan Publik",
+    "Sistem Pengaduan",
+    "E-Office / Surat Elektronik",
+    "Sistem Perizinan",
+    "Keuangan & Perencanaan",
+    "Dashboard Pimpinan / BI",
+    "API Gateway / SPLP"
+  ],
+  "applications": [
+    {
+      "id": "app-portal",
+      "code": "APP-01",
+      "category": "Portal Layanan Publik",
+      "businessDomain": "Layanan Publik Terpadu",
+      "ownerOpd": "Diskominfo & DPMPTSP",
+      "asIs": {
+        "name": "Website OPD Terpisah & Portal Layanan Parsial (3+ kanal)",
+        "legacyCount": 3,
+        "status": "Silo",
+        "integrationMode": "Tautan eksternal (hyperlink), tanpa berbagi sesi login",
+        "description": "Warga harus berpindah-pindah alamat web dan membuat akun berbeda untuk mengakses informasi kota, antrean MPP, dan layanan kependudukan.",
+        "painPoints": [
+          "Pengalaman pengguna tidak konsisten antar situs OPD",
+          "Warga mengunggah ulang dokumen KTP/KK di setiap layanan",
+          "Tidak ada pelacakan status permohonan secara terpadu"
+        ]
+      },
+      "toBe": {
+        "name": "Samarinda Super-Portal & MPP Digital",
+        "status": "Terintegrasi SPLP",
+        "integrationMode": "SSO Warga (IKD/NIK) + Orkestrasi API via SPLP",
+        "description": "Satu gerbang layanan publik digital (web & mobile) yang menyatukan pendaftaran layanan, pelacakan status permohonan, dan antrean Mal Pelayanan Publik.",
+        "capabilities": [
+          "Single Sign-On warga tervalidasi NIK/IKD",
+          "Layanan paperless dengan penarikan dokumen otomatis",
+          "Notifikasi progres layanan real-time via aplikasi & WhatsApp resmi"
+        ],
+        "connectedTo": ["SPLP & SSO", "SIAK Online", "OSS-RBA & Perizinan", "SIMPADA", "SP4N-LAPOR!"]
+      }
+    },
+    {
+      "id": "app-dukcapil",
+      "code": "APP-02",
+      "category": "Portal Layanan Publik",
+      "businessDomain": "Pelayanan Kependudukan",
+      "ownerOpd": "Disdukcapil",
+      "asIs": {
+        "name": "SIAK Terpusat + Portal Pengajuan Terpisah",
+        "legacyCount": 2,
+        "status": "Parsial",
+        "integrationMode": "Terhubung Kemendagri, integrasi ke OPD lokal masih terbatas",
+        "description": "Penerbitan dokumen kependudukan sudah terdigitalisasi, namun pemanfaatan API validasi NIK oleh sistem layanan OPD lokal belum merata.",
+        "painPoints": [
+          "OPD lain masih memverifikasi identitas secara manual dari berkas unggahan",
+          "Data agregat demografi masih dibagikan berkala dalam format spreadsheet"
+        ]
+      },
+      "toBe": {
+        "name": "SIAK Terpusat & Layanan Integrasi NIK Samarinda",
+        "status": "Aplikasi Umum Nasional",
+        "integrationMode": "API Validasi NIK terkontrol via SPLP & Audit Log",
+        "description": "Menjadi tulang punggung identitas tunggal (Single Source of Truth) untuk validasi otomatis di MPP Digital, perpajakan, dan layanan sosial.",
+        "capabilities": [
+          "Integrasi penuh dengan Identitas Kependudukan Digital (IKD)",
+          "Layanan API match-validation NIK untuk OPD berizin",
+          "Pembaruan data agregat demografi otomatis ke Satu Data"
+        ],
+        "connectedTo": ["SPLP & SSO", "Samarinda Super-Portal", "Satu Data Samarinda"]
+      }
+    },
+    {
+      "id": "app-perizinan",
+      "code": "APP-03",
+      "category": "Sistem Perizinan",
+      "businessDomain": "Perizinan & Investasi",
+      "ownerOpd": "DPMPTSP",
+      "asIs": {
+        "name": "OSS-RBA + Aplikasi Izin Sektoral Terpisah (2+ sistem)",
+        "legacyCount": 2,
+        "status": "Parsial",
+        "integrationMode": "Sinkronisasi parsial dengan OSS; rekomendasi teknis manual/email",
+        "description": "Perizinan berusaha berjalan di OSS-RBA, tetapi izin non-berusaha dan rekomendasi teknis dari OPD sektor masih tersebar di alur berbeda.",
+        "painPoints": [
+          "Cek kepatuhan pajak (KSWP) dan kesesuaian ruang (RDTR) masih manual",
+          "Pemantauan SLA rekomendasi teknis lintas OPD kurang transparan"
+        ]
+      },
+      "toBe": {
+        "name": "OSS-RBA & SiCantik Cloud Terintegrasi",
+        "status": "Aplikasi Umum Nasional",
+        "integrationMode": "API SPLP ke KSWP Bapenda, Peta RDTR & TTE BSrE",
+        "description": "Ekosistem perizinan menyeluruh dengan verifikasi otomatis NIK, status pajak daerah, kesesuaian zonasi RDTR, dan tanda tangan elektronik BSrE.",
+        "capabilities": [
+          "Pengecekan otomatis KSWP & zonasi RDTR saat pengajuan izin",
+          "Alur rekomendasi teknis lintas OPD dengan SLA terukur",
+          "Penerbitan dokumen izin TTE tersinkron ke Super-Portal"
+        ],
+        "connectedTo": ["SPLP & SSO", "SIMPADA (KSWP)", "Satu Data GIS (RDTR)", "Samarinda Super-Portal"]
+      }
+    },
+    {
+      "id": "app-pengaduan",
+      "code": "APP-04",
+      "category": "Sistem Pengaduan",
+      "businessDomain": "Pengaduan Masyarakat",
+      "ownerOpd": "Diskominfo",
+      "asIs": {
+        "name": "SP4N-LAPOR!, Call Center 112 & Kanal Aduan Medsos/WA Terpisah",
+        "legacyCount": 3,
+        "status": "Silo",
+        "integrationMode": "Rekapitulasi manual antar kanal pengaduan",
+        "description": "Aduan warga masuk melalui berbagai kanal yang tidak saling terhubung, menyulitkan pelacakan duplikasi laporan dan kepatuhan SLA OPD.",
+        "painPoints": [
+          "Aduan berulang di beberapa kanal tidak terdeteksi otomatis",
+          "Sulit menyusun peta sebaran masalah kota secara real-time"
+        ]
+      },
+      "toBe": {
+        "name": "Hub Pengaduan Terpadu (SP4N-LAPOR! & Samarinda 112)",
+        "status": "Terintegrasi SPLP",
+        "integrationMode": "Omnichannel API + Geotagging ke Command Center",
+        "description": "Penggabungan seluruh kanal aduan warga menjadi satu manajemen tiket dengan disposisi otomatis ke OPD dan pemetaan spasial real-time.",
+        "capabilities": [
+          "Omnichannel ticketing (SP4N-LAPOR!, 112, Super-Portal, WhatsApp)",
+          "Disposisi otomatis & eskalasi SLA ke pimpinan OPD",
+          "Visualisasi heatmap aduan pada Executive Command Center"
+        ],
+        "connectedTo": ["SPLP & SSO", "Samarinda Super-Portal", "Executive Command Center", "Satu Data GIS"]
+      }
+    },
+    {
+      "id": "app-eoffice",
+      "code": "APP-05",
+      "category": "E-Office / Surat Elektronik",
+      "businessDomain": "Administrasi Pemerintahan",
+      "ownerOpd": "Diskominfo & Setda",
+      "asIs": {
+        "name": "SRIKANDI + Sistem Disposisi/Persuratan Internal OPD",
+        "legacyCount": 2,
+        "status": "Parsial",
+        "integrationMode": "Implementasi SRIKANDI bertahap; sebagian OPD masih cetak fisik",
+        "description": "Tata naskah dinas elektronik belum sepenuhnya seragam di seluruh unit kerja dan belum terintegrasi penuh dengan direktori SSO pegawai.",
+        "painPoints": [
+          "Sebagian surat lintas OPD masih bergantung pada pengiriman fisik",
+          "Pengelolaan akun ASN belum terpusat dengan sistem kepegawaian"
+        ]
+      },
+      "toBe": {
+        "name": "SRIKANDI & E-Office Terintegrasi TTE BSrE",
+        "status": "Aplikasi Umum Nasional",
+        "integrationMode": "SSO ASN + Integrasi Tanda Tangan Elektronik BSrE",
+        "description": "Satu platform kearsipan dinamis dan tata naskah dinas elektronik bagi seluruh OPD dengan disposisi mobile dan otentikasi SSO ASN.",
+        "capabilities": [
+          "100% tata naskah dinas digital bertanda tangan elektronik",
+          "Sinkronisasi struktur organisasi & jabatan ASN otomatis",
+          "Arsip statis/dinamis mudah ditelusuri untuk audit Inspektorat"
+        ],
+        "connectedTo": ["SPLP & SSO", "SIMWAS Inspektorat"]
+      }
+    },
+    {
+      "id": "app-pajak",
+      "code": "APP-06",
+      "category": "Keuangan & Perencanaan",
+      "businessDomain": "Pajak & Retribusi Daerah",
+      "ownerOpd": "Bapenda / BPKAD",
+      "asIs": {
+        "name": "SIMPADA, E-PBB & Aplikasi Retribusi Sektoral Terpisah",
+        "legacyCount": 2,
+        "status": "Parsial",
+        "integrationMode": "Host-to-Host bank berjalan, namun belum terhubung ke perizinan & GIS",
+        "description": "Pengelolaan pajak daerah sudah digital, tetapi data objek pajak belum sepenuhnya terhubung dengan peta bidang spasial dan data pelaku usaha DPMPTSP.",
+        "painPoints": [
+          "Potensi pajak dari izin usaha baru belum otomatis teridentifikasi",
+          "Pemutakhiran zona nilai tanah & objek PBB masih periodik manual"
+        ]
+      },
+      "toBe": {
+        "name": "SIMPADA Terpadu & Multi-Channel E-Payment",
+        "status": "Terintegrasi SPLP",
+        "integrationMode": "API SPLP ke DPMPTSP (KSWP), Geoportal & Bankaltimtara",
+        "description": "Platform pajak dan retribusi daerah terintegrasi spasial dengan pembayaran QRIS/VA real-time serta pemadanan otomatis data pelaku usaha.",
+        "capabilities": [
+          "Layanan API KSWP real-time untuk syarat perizinan",
+          "Integrasi peta bidang PBB dengan Geoportal Samarinda",
+          "Dashboard proyeksi & realisasi PAD harian ke Command Center"
+        ],
+        "connectedTo": ["SPLP & SSO", "OSS-RBA & Perizinan", "SIPD-RI", "Executive Command Center"]
+      }
+    },
+    {
+      "id": "app-perencanaan",
+      "code": "APP-07",
+      "category": "Keuangan & Perencanaan",
+      "businessDomain": "Perencanaan & Keuangan",
+      "ownerOpd": "Bapperida & BPKAD",
+      "asIs": {
+        "name": "SIPD-RI + Spreadsheet Monitoring Kinerja OPD",
+        "legacyCount": 2,
+        "status": "Parsial",
+        "integrationMode": "Ekspor-impor data manual dari SIPD ke laporan evaluasi kinerja",
+        "description": "SIPD-RI digunakan untuk siklus perencanaan dan penganggaran, namun evaluasi kinerja bulanan (E-Monev) masih banyak mengandalkan kompilasi manual.",
+        "painPoints": [
+          "Keterlambatan sinkronisasi capaian fisik dengan realisasi keuangan",
+          "Duplikasi input indikator kinerja di berbagai dokumen pelaporan"
+        ]
+      },
+      "toBe": {
+        "name": "SIPD-RI & E-Monev Terhubung Satu Data",
+        "status": "Aplikasi Umum Nasional",
+        "integrationMode": "Konektor API Satu Data & ETL ke Dashboard Pimpinan",
+        "description": "Penyelarasan otomatis perencanaan, penganggaran, dan evaluasi kinerja OPD berbasis indikator terstandar Satu Data Kota Samarinda.",
+        "capabilities": [
+          "Sinkronisasi realisasi fisik & keuangan per program prioritas",
+          "Referensi data perencanaan langsung dari Portal Satu Data",
+          "Pelaporan SAKIP & RPJMD terotomatisasi"
+        ],
+        "connectedTo": ["SPLP & SSO", "Satu Data Samarinda", "Executive Command Center", "SIMWAS Inspektorat"]
+      }
+    },
+    {
+      "id": "app-audit",
+      "code": "APP-08",
+      "category": "E-Office / Surat Elektronik",
+      "businessDomain": "Pengawasan Internal",
+      "ownerOpd": "Inspektorat",
+      "asIs": {
+        "name": "Pemantauan Audit & TLHP Semi-Digital",
+        "legacyCount": 1,
+        "status": "Manual / Semi-Digital",
+        "integrationMode": "Pengumpulan bukti audit melalui berkas fisik/PDF terpisah",
+        "description": "Proses dokumentasi pengawasan, matriks risiko, dan tindak lanjut temuan masih memerlukan pertukaran berkas manual dengan OPD.",
+        "painPoints": [
+          "Waktu verifikasi bukti dukung audit relatif panjang",
+          "Belum tersedia akses baca (read-only) terintegrasi ke data realisasi"
+        ]
+      },
+      "toBe": {
+        "name": "SIMWAS / E-Audit & Monitoring TLHP Digital",
+        "status": "Terintegrasi SPLP",
+        "integrationMode": "Akses Read-Only API SIPD/SRIKANDI + SSO ASN",
+        "description": "Sistem pengawasan berbasis risiko dengan pemantauan TLHP real-time dan akses data dukung terotorisasi lintas aplikasi pemerintahan.",
+        "capabilities": [
+          "Pelacakan status tindak lanjut rekomendasi (TLHP) daring",
+          "Audit trail terpusat & akses baca ke data keuangan/pengadaan",
+          "Integrasi whistleblowing system yang aman dan terenkripsi"
+        ],
+        "connectedTo": ["SPLP & SSO", "SIPD-RI & E-Monev", "SRIKANDI", "Executive Command Center"]
+      }
+    },
+    {
+      "id": "app-satudata",
+      "code": "APP-09",
+      "category": "Dashboard Pimpinan / BI",
+      "businessDomain": "Tata Kelola Data Daerah",
+      "ownerOpd": "Diskominfo & Bapperida",
+      "asIs": {
+        "name": "Portal Data Statis (Unggahan PDF/Excel Berkala)",
+        "legacyCount": 1,
+        "status": "Silo",
+        "integrationMode": "Pengumpulan data manual melalui surat/email ke Produsen Data",
+        "description": "Ketersediaan dataset sektoral dan spasial belum terotomatisasi sehingga pembaruan data kerap tertinggal dan sulit dikonsumsi antar mesin.",
+        "painPoints": [
+          "Dataset berbentuk dokumen statis sulit diolah secara otomatis",
+          "Metadata dan standar kode referensi antar OPD belum seragam"
+        ]
+      },
+      "toBe": {
+        "name": "Portal Satu Data & Geoportal Kota Samarinda",
+        "status": "Platform Inti",
+        "integrationMode": "API Harvesting otomatis via SPLP + OGC GIS Server",
+        "description": "Repositori data terbuka, data terbatas, dan peta spasial terpadu dengan standar metadata Satu Data Indonesia yang terhubung langsung ke sistem OPD.",
+        "capabilities": [
+          "Katalog data & API terbuka yang machine-readable (JSON/CSV/GeoJSON)",
+          "Alur verifikasi Walidata otomatis sebelum publikasi",
+          "Geoportal Satu Peta untuk RDTR, infrastruktur & kebencanaan"
+        ],
+        "connectedTo": ["SPLP & SSO", "SIAK Online", "SIPD-RI", "OSS-RBA", "Executive Command Center"]
+      }
+    },
+    {
+      "id": "app-bi",
+      "code": "APP-10",
+      "category": "Dashboard Pimpinan / BI",
+      "businessDomain": "Pengambilan Keputusan Eksekutif",
+      "ownerOpd": "Diskominfo & Bapperida",
+      "asIs": {
+        "name": "Laporan Eksekutif Manual (Slide & Spreadsheet)",
+        "legacyCount": 0,
+        "status": "Manual / Semi-Digital",
+        "integrationMode": "Kompilasi manual menjelang rapat pimpinan",
+        "description": "Pimpinan daerah belum memiliki satu layar analitik real-time yang menggabungkan capaian PAD, serapan APBD, perizinan, dan aduan warga.",
+        "painPoints": [
+          "Data antar laporan OPD berpotensi tidak sinkron",
+          "Keterlambatan deteksi dini tren aduan dan serapan anggaran"
+        ]
+      },
+      "toBe": {
+        "name": "Samarinda Executive Command Center (BI)",
+        "status": "Terintegrasi SPLP",
+        "integrationMode": "Data Warehouse + ETL Real-time dari SPLP & Satu Data",
+        "description": "Dashboard intelijen bisnis bagi Wali Kota dan pimpinan OPD untuk memantau KPI layanan publik, fiskal, infrastruktur, dan isu perkotaan secara live.",
+        "capabilities": [
+          "Monitoring real-time PAD, APBD, perizinan, dan SLA pengaduan",
+          "Analitik geospasial titik banjir, proyek strategis & kepadatan layanan",
+          "Peringatan dini (early warning) jika KPI di bawah ambang target"
+        ],
+        "connectedTo": ["SPLP & SSO", "Satu Data Samarinda", "SIMPADA", "SIPD-RI", "Hub Pengaduan"]
+      }
+    },
+    {
+      "id": "app-splp",
+      "code": "APP-11",
+      "category": "API Gateway / SPLP",
+      "businessDomain": "Interoperabilitas & Identitas",
+      "ownerOpd": "Diskominfo",
+      "asIs": {
+        "name": "Belum Tersedia (Integrasi Point-to-Point Ad-Hoc)",
+        "legacyCount": 0,
+        "status": "Silo",
+        "integrationMode": "Koneksi langsung terbatas tanpa manajemen API & SSO terpusat",
+        "description": "Belum terdapat bus penghubung layanan pemerintah daerah yang menstandarkan keamanan, otorisasi, dan pemantauan lalu lintas data antar aplikasi.",
+        "painPoints": [
+          "Risiko keamanan tinggi pada pertukaran data tidak terstandar",
+          "Setiap integrasi baru harus dibangun ulang dari awal (biaya tinggi)"
+        ]
+      },
+      "toBe": {
+        "name": "SPLP Kota Samarinda (API Gateway & SSO IAM)",
+        "status": "Platform Inti",
+        "integrationMode": "Hub Penghubung Layanan Daerah ↔ SPLP Nasional (OAuth2/OIDC)",
+        "description": "Tulang punggung interoperabilitas Pemkot Samarinda yang mengelola katalog API lintas OPD, autentikasi tunggal SSO ASN/Warga, rate-limiting, dan audit log.",
+        "capabilities": [
+          "Manajemen API terpusat (REST/GraphQL) antar OPD & instansi pusat",
+          "Single Sign-On (SSO) terpadu untuk ASN dan masyarakat",
+          "Enkripsi transfer data, rate-limiting & pencatatan jejak audit lengkap"
+        ],
+        "connectedTo": ["Seluruh 10 Platform Target & SPLP Nasional"]
+      }
+    }
+  ]
+}

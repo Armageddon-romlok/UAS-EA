@@ -1,0 +1,227 @@
+{
+  "sectionSummary": "Rancangan 5 lapisan arsitektur teknologi (TOGAF Phase D) Pemerintah Kota Samarinda yang mengintegrasikan kanal layanan, jaringan intra, platform SPLP/SSO, komputasi Hybrid Cloud/PDN, serta keamanan siber menyeluruh.",
+  "layers": [
+    {
+      "id": "layer-channel",
+      "order": 1,
+      "name": "Layer Pengguna & Kanal Layanan",
+      "subtitle": "Antarmuka akses warga, pelaku usaha, ASN, dan pimpinan daerah secara omnichannel",
+      "accent": "blue",
+      "components": [
+        {
+          "id": "tech-web",
+          "name": "Web Portal Layanan & Informasi",
+          "tag": "HTTPS / PWA",
+          "shortDesc": "Samarinda Super-Portal, Portal Satu Data & E-Office berbasis web responsif.",
+          "asIsState": "Situs web OPD beragam tampilan, standar aksesibilitas dan responsivitas mobile belum seragam.",
+          "toBeTarget": "Single web gateway berbasis design system standar Pemkot Samarinda, responsif & ramah aksesibilitas.",
+          "standards": ["HTML5 / WCAG 2.1 AA", "TLS 1.3", "Single Domain (*.samarindakota.go.id)"],
+          "owner": "Diskominfo",
+          "criticality": "Tinggi"
+        },
+        {
+          "id": "tech-mobile",
+          "name": "Mobile App (Samarinda Smart Citizen)",
+          "tag": "Android & iOS",
+          "shortDesc": "Aplikasi seluler terpadu untuk layanan warga, pengaduan 112, pajak & notifikasi real-time.",
+          "asIsState": "Terdapat beberapa aplikasi mobile terpisah per dinas dengan tingkat adopsi beragam.",
+          "toBeTarget": "Satu Super-App warga terintegrasi SSO/IKD serta aplikasi pendukung eksekutif untuk pimpinan.",
+          "standards": ["REST / OIDC PKCE", "Push Notification Terenkripsi", "OWASP MASVS"],
+          "owner": "Diskominfo",
+          "criticality": "Tinggi"
+        },
+        {
+          "id": "tech-mpp",
+          "name": "Loket Layanan & Kiosk MPP",
+          "tag": "Mal Pelayanan Publik",
+          "shortDesc": "Terminal antrean digital, kiosk layanan mandiri, dan perangkat baca KTP-el/IKD di MPP & Kecamatan.",
+          "asIsState": "Sebagian loket layanan di kecamatan masih menggunakan sistem antrean dan verifikasi berkas terpisah.",
+          "toBeTarget": "Loket MPP & kecamatan terhubung real-time ke sistem antrean daring, pembaca IKD, dan pencetakan mandiri.",
+          "standards": ["Integrasi QR / IKD Reader", "Digital Signage & Queue API"],
+          "owner": "DPMPTSP & Diskominfo",
+          "criticality": "Menengah"
+        }
+      ]
+    },
+    {
+      "id": "layer-network",
+      "order": 2,
+      "name": "Layer Jaringan & Konektivitas",
+      "subtitle": "Tulang punggung komunikasi data yang aman, redundan, dan berkecepatan tinggi antar OPD",
+      "accent": "cyan",
+      "components": [
+        {
+          "id": "tech-intra",
+          "name": "Jaringan Intra Pemerintah",
+          "tag": "Intranet SPBE",
+          "shortDesc": "Jaringan privat terkelola yang menghubungkan seluruh OPD, kecamatan, kelurahan, dan Pusat Data.",
+          "asIsState": "Sebagian unit layanan masih bergantung pada koneksi internet publik tanpa segmentasi jaringan intra ketat.",
+          "toBeTarget": "100% OPD & kecamatan tergabung dalam Jaringan Intra Pemerintah terisolasi sesuai amanat Perpres 95/2018.",
+          "standards": ["Perpres 95/2018 (Jaringan Intra)", "VLAN Segmentation", "QoS Traffic Prioritization"],
+          "owner": "Diskominfo",
+          "criticality": "Kritis"
+        },
+        {
+          "id": "tech-fo",
+          "name": "Fiber Optic Ring antar OPD",
+          "tag": "High-Availability FO",
+          "shortDesc": "Topologi cincin serat optik berkapasitas tinggi untuk menjamin redundansi jalur antar kantor pemerintahan.",
+          "asIsState": "Koneksi serat optik belum seluruhnya memiliki jalur cadangan (failover) otomatis saat terjadi gangguan fisik.",
+          "toBeTarget": "Backbone Fiber Optic topologi ring dengan redundansi dual-link dan SLA konektivitas ≥ 99,5%.",
+          "standards": ["10 Gbps Core Backbone", "Redundant Ring Topology", "SNMP Network Monitoring"],
+          "owner": "Diskominfo",
+          "criticality": "Kritis"
+        },
+        {
+          "id": "tech-sdwan",
+          "name": "VPN Terenkripsi & SD-WAN",
+          "tag": "Zero-Trust Connectivity",
+          "shortDesc": "Akses jarak jauh terenkripsi untuk unit terluar, kerja hybrid ASN, dan koneksi aman ke Pusat Data Nasional.",
+          "asIsState": "Pengelolaan routing dan koneksi antar lokasi terpencil masih dikonfigurasi secara manual.",
+          "toBeTarget": "SD-WAN terpusat dengan IPsec/WireGuard VPN terenkripsi dan pemantauan kualitas tautan otomatis.",
+          "standards": ["IPsec IKEv2 / TLS", "SD-WAN Orchestration", "Multi-ISP Failover"],
+          "owner": "Diskominfo",
+          "criticality": "Tinggi"
+        }
+      ]
+    },
+    {
+      "id": "layer-platform",
+      "order": 3,
+      "name": "Layer Platform & Integrasi",
+      "subtitle": "Middleware interoperabilitas data, manajemen identitas tunggal, dan orkestrasi layanan",
+      "accent": "indigo",
+      "components": [
+        {
+          "id": "tech-splp",
+          "name": "API Gateway / Penghubung Layanan (SPLP)",
+          "tag": "Interoperability Hub",
+          "shortDesc": "Gerbang pertukaran data terstandar antar aplikasi OPD dan penghubung resmi ke SPLP Nasional.",
+          "asIsState": "Integrasi masih bersifat point-to-point terbatas tanpa katalog API dan pengendalian trafik terpusat.",
+          "toBeTarget": "API Gateway terpusat dengan developer portal, rate limiting, transformasi payload, dan standar SPLP Nasional.",
+          "standards": ["OpenAPI 3.1 / REST JSON", "OAuth 2.0 / Mutual TLS", "Standar SPLP Kemenkominfo"],
+          "owner": "Diskominfo",
+          "criticality": "Kritis"
+        },
+        {
+          "id": "tech-sso",
+          "name": "Identity & Access Management (SSO)",
+          "tag": "SSO ASN & Warga",
+          "shortDesc": "Layanan autentikasi tunggal dan manajemen hak akses berbasis peran (RBAC) dengan MFA.",
+          "asIsState": "Setiap aplikasi mengelola database pengguna dan kata sandi secara terpisah (risiko kebocoran kredensial).",
+          "toBeTarget": "IAM terpusat (OpenID Connect / SAML 2.0) dengan MFA untuk ASN dan federasi identitas NIK/IKD bagi warga.",
+          "standards": ["OIDC / SAML 2.0", "Role-Based Access Control (RBAC)", "Multi-Factor Authentication"],
+          "owner": "Diskominfo",
+          "criticality": "Kritis"
+        },
+        {
+          "id": "tech-broker",
+          "name": "Message Broker & Data Pipeline (ETL)",
+          "tag": "Event-Driven",
+          "shortDesc": "Antrean pesan asinkron dan orkestrasi ETL untuk menyuplai Portal Satu Data & Dashboard Pimpinan.",
+          "asIsState": "Pemindahan data analitik dan pelaporan antar sistem masih dilakukan melalui ekspor berkas terjadwal manual.",
+          "toBeTarget": "Arsitektur event-driven & pipeline ETL otomatis untuk pembaruan data real-time tanpa membebani database transaksi.",
+          "standards": ["Message Queue / Pub-Sub", "Automated ETL Scheduling", "Schema Registry"],
+          "owner": "Diskominfo",
+          "criticality": "Tinggi"
+        }
+      ]
+    },
+    {
+      "id": "layer-compute",
+      "order": 4,
+      "name": "Layer Komputasi & Penyimpanan",
+      "subtitle": "Infrastruktur server terkonsolidasi, virtualisasi container, dan strategi Hybrid Cloud / PDN",
+      "accent": "emerald",
+      "components": [
+        {
+          "id": "tech-dc",
+          "name": "Pusat Data Daerah & Hybrid Cloud (PDN)",
+          "tag": "Tier-2/3 + PDN",
+          "shortDesc": "Konsolidasi server OPD ke Pusat Data Daerah tervirtualisasi yang terintegrasi dengan Pusat Data Nasional.",
+          "asIsState": "Masih terdapat ruang server kecil di beberapa OPD dengan standar pendinginan, catu daya, dan pemeliharaan beragam.",
+          "toBeTarget": "Konsolidasi penuh ke Pusat Data Daerah & pemanfaatan komputasi Pusat Data Nasional (PDN) berbasis container/VM.",
+          "standards": ["Kubernetes / Virtualization Cluster", "Perpres 95/2018 (PDN)", "High Availability Active-Active"],
+          "owner": "Diskominfo",
+          "criticality": "Kritis"
+        },
+        {
+          "id": "tech-db",
+          "name": "Basis Data Relasional, Spasial & Warehouse",
+          "tag": "RDBMS / PostGIS / DWH",
+          "shortDesc": "Klaster basis data transaksional, spasial (PostGIS), dan Data Warehouse untuk analitik BI pimpinan.",
+          "asIsState": "Basis data terpisah per aplikasi dengan versi mesin berbeda dan belum memiliki replikasi terstandar.",
+          "toBeTarget": "Database cluster terkelola dengan enkripsi at-rest, replikasi otomatis, serta pemisahan OLTP dan OLAP/Data Warehouse.",
+          "standards": ["PostgreSQL + PostGIS", "AES-256 Encryption at Rest", "Automated Point-in-Time Recovery"],
+          "owner": "Diskominfo",
+          "criticality": "Kritis"
+        },
+        {
+          "id": "tech-storage",
+          "name": "Object Storage & Arsip Dokumen Elektronik",
+          "tag": "S3-Compatible Storage",
+          "shortDesc": "Penyimpanan terpusat untuk berkas izin TTE, lampiran pengaduan, peta raster, dan arsip digital.",
+          "asIsState": "Lampiran berkas tersimpan di local disk server aplikasi masing-masing sehingga sulit di-backup seragam.",
+          "toBeTarget": "Object storage terdistribusi dengan lifecycle policy, versioning, dan replikasi lintas lokasi.",
+          "standards": ["S3 API Compatible", "Immutable Archive Policy", "Checksum Integrity Verification"],
+          "owner": "Diskominfo",
+          "criticality": "Tinggi"
+        }
+      ]
+    },
+    {
+      "id": "layer-security",
+      "order": 5,
+      "name": "Layer Keamanan Siber & Tata Kelola",
+      "subtitle": "Perlindungan berlapis (Defense-in-Depth) yang melindungi seluruh 4 lapisan di atasnya",
+      "accent": "amber",
+      "isCrossCutting": true,
+      "components": [
+        {
+          "id": "tech-fw-waf",
+          "name": "Next-Gen Firewall, WAF & Anti-DDoS",
+          "tag": "Perimeter Defense",
+          "shortDesc": "Penyaringan trafik berbahaya, proteksi OWASP Top 10 untuk aplikasi web/API, dan mitigasi serangan DDoS.",
+          "asIsState": "Proteksi WAF dan pengujian celah keamanan (pentest) belum mencakup seluruh aplikasi subdomain OPD.",
+          "toBeTarget": "Seluruh layanan publik & API berada di belakang WAF + NGFW terkelola dengan pemindaian kerentanan berkala.",
+          "standards": ["OWASP Top 10 Mitigation", "IDS/IPS Inline", "Regular VA & Pentest BSSN"],
+          "owner": "Diskominfo (CSIRT)",
+          "criticality": "Kritis"
+        },
+        {
+          "id": "tech-drc",
+          "name": "Backup 3-2-1 & Disaster Recovery (DRC)",
+          "tag": "Business Continuity",
+          "shortDesc": "Strategi pencadangan otomatis harian/mingguan dan situs pemulihan bencana untuk menjamin keberlanjutan layanan.",
+          "asIsState": "Pencadangan data di sebagian OPD masih manual dan uji coba pemulihan bencana (DR drill) belum rutin.",
+          "toBeTarget": "Backup 3-2-1 immutable + replikasi DRC (RPO < 1 jam, RTO < 4 jam untuk layanan kritis) dengan uji simulasi berkala.",
+          "standards": ["Backup 3-2-1-1-0", "RPO ≤ 1 Jam / RTO ≤ 4 Jam", "ISO 22301 (BCM)"],
+          "owner": "Diskominfo",
+          "criticality": "Kritis"
+        },
+        {
+          "id": "tech-siem",
+          "name": "SIEM, Audit Log & Samarinda CSIRT",
+          "tag": "Monitoring 24/7",
+          "shortDesc": "Pengumpulan log terpusat lintas server/API/SSO, deteksi anomali, serta tim tanggap insiden siber daerah.",
+          "asIsState": "Log aplikasi tersimpan lokal di masing-masing server sehingga investigasi insiden memakan waktu lama.",
+          "toBeTarget": "SIEM terpusat mengumpulkan log jaringan, WAF, SPLP, dan SSO dengan retensi audit ≥ 1 tahun terhubung Samarinda CSIRT.",
+          "standards": ["Centralized Syslog / SIEM", "CSIRT Koordinasi BSSN", "Tamper-Proof Audit Trail"],
+          "owner": "Diskominfo (CSIRT)",
+          "criticality": "Kritis"
+        },
+        {
+          "id": "tech-policy",
+          "name": "Kebijakan Keamanan Informasi & PDP",
+          "tag": "SMKI / ISO 27001",
+          "shortDesc": "Regulasi daerah, SOP keamanan informasi, klasifikasi data pribadi (UU PDP), dan edukasi kesadaran siber ASN.",
+          "asIsState": "Kepatuhan keamanan informasi antar OPD belum merata dan kesadaran privasi data masih perlu penguatan.",
+          "toBeTarget": "Penerapan SMKI (ISO/IEC 27001), audit keamanan SPBE tahunan, dan kepatuhan penuh UU Pelindungan Data Pribadi.",
+          "standards": ["ISO/IEC 27001", "Perban BSSN No. 4/2021", "UU No. 27/2022 (PDP)"],
+          "owner": "Diskominfo & Inspektorat",
+          "criticality": "Tinggi"
+        }
+      ]
+    }
+  ]
+}

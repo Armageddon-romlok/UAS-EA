@@ -1,0 +1,117 @@
+{
+  "sectionSummary": "Daftar regulasi nasional, kerangka kerja Enterprise Architecture, serta slot verifikasi dokumen resmi Pemerintah Kota Samarinda yang menjadi acuan perancangan.",
+  "methodologyNote": "Portal ini dikembangkan sebagai representasi akademik Enterprise Architecture Pemerintah Kota Samarinda berbasis pendekatan TOGAF ADM yang diselaraskan dengan kerangka SPBE Nasional. Item bertanda 'Perlu Verifikasi' menunjukkan dokumen atau angka operasional daerah yang disarankan untuk divalidasi ulang terhadap publikasi resmi terbaru Pemkot Samarinda saat presentasi atau implementasi lapangan.",
+  "items": [
+    {
+      "id": "REF-R01",
+      "category": "Regulasi Pemerintah",
+      "title": "Peraturan Presiden RI No. 95 Tahun 2018 tentang Sistem Pemerintahan Berbasis Elektronik (SPBE)",
+      "publisher": "Pemerintah Republik Indonesia",
+      "year": "2018",
+      "url": "https://peraturan.bpk.go.id/Details/96913/perpres-no-95-tahun-2018",
+      "description": "Dasar hukum utama tata kelola, manajemen, arsitektur SPBE (domain proses bisnis, data, aplikasi, infrastruktur, keamanan), serta Pusat Data Nasional dan Jaringan Intra Pemerintah."
+    },
+    {
+      "id": "REF-R02",
+      "category": "Regulasi Pemerintah",
+      "title": "Peraturan Presiden RI No. 39 Tahun 2019 tentang Satu Data Indonesia",
+      "publisher": "Pemerintah Republik Indonesia",
+      "year": "2019",
+      "url": "https://peraturan.bpk.go.id/Details/108813/perpres-no-39-tahun-2019",
+      "description": "Mengatur standar data, metadata, interoperabilitas data, kode referensi, serta pembagian peran Pembina Data, Walidata (Diskominfo), dan Produsen Data (OPD)."
+    },
+    {
+      "id": "REF-R03",
+      "category": "Regulasi Pemerintah",
+      "title": "Peraturan Presiden RI No. 132 Tahun 2022 tentang Arsitektur SPBE Nasional",
+      "publisher": "Pemerintah Republik Indonesia",
+      "year": "2022",
+      "url": "https://peraturan.bpk.go.id/Details/234154/perpres-no-132-tahun-2022",
+      "description": "Acuan penyelarasan Arsitektur SPBE Pemerintah Daerah dengan 6 domain referensi Arsitektur SPBE Nasional dan keterpaduan layanan digital pemerintahan."
+    },
+    {
+      "id": "REF-R04",
+      "category": "Regulasi Pemerintah",
+      "title": "PermenPANRB No. 59 Tahun 2020 tentang Pemantauan dan Evaluasi SPBE",
+      "publisher": "Kementerian PANRB",
+      "year": "2020",
+      "url": "https://jdih.menpan.go.id",
+      "description": "Pedoman penilaian tingkat kematangan (Indeks SPBE) pada aspek kebijakan internal, tata kelola, manajemen, dan layanan SPBE instansi pemerintah daerah."
+    },
+    {
+      "id": "REF-R05",
+      "category": "Regulasi Pemerintah",
+      "title": "Undang-Undang RI No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) & Perban BSSN No. 4/2021",
+      "publisher": "Pemerintah RI & BSSN",
+      "year": "2021–2022",
+      "description": "Landasan kepatuhan tata kelola privasi data kependudukan (NIK), klasifikasi data sensitif, serta pedoman manajemen keamanan informasi SPBE."
+    },
+    {
+      "id": "REF-F01",
+      "category": "Framework & Literatur",
+      "title": "The TOGAF® Standard, 10th Edition — Architecture Development Method (ADM)",
+      "publisher": "The Open Group",
+      "year": "2022",
+      "url": "https://www.opengroup.org/togaf",
+      "description": "Kerangka metodologi siklus pengembangan Enterprise Architecture (Preliminary, Phase A–H) meliputi Arsitektur Bisnis, Data, Aplikasi, Teknologi, Gap Analysis, dan Migration Planning."
+    },
+    {
+      "id": "REF-F02",
+      "category": "Framework & Literatur",
+      "title": "Literatur Perancangan Enterprise Architecture Pemerintahan Daerah Berbasis TOGAF ADM & SPBE",
+      "publisher": "Jurnal Sistem Informasi / Prosiding Nasional E-Government Indonesia",
+      "year": "2020–2025",
+      "description": "Acuan metodologis pemetaan Value Chain sektor publik, penyelarasan fase TOGAF ADM terhadap 6 domain SPBE, serta pola konsolidasi aplikasi daerah."
+    },
+    {
+      "id": "REF-F03",
+      "category": "Framework & Literatur",
+      "title": "ISO/IEC 27001 & Standar OpenAPI / OGC Interoperability Guidelines",
+      "publisher": "ISO / OpenAPI Initiative / Open Geospatial Consortium",
+      "year": "2022",
+      "description": "Referensi standar teknis sistem manajemen keamanan informasi (SMKI), perancangan API Gateway, dan layanan data spasial WMS/WFS."
+    },
+    {
+      "id": "REF-D01",
+      "category": "Dokumen Resmi Daerah",
+      "title": "Portal Resmi Pemerintah Kota Samarinda",
+      "publisher": "Pemerintah Kota Samarinda",
+      "year": "Aktif",
+      "url": "https://samarindakota.go.id",
+      "description": "Gerbang informasi profil daerah, struktur organisasi OPD, berita pemerintahan, dan tautan layanan publik Kota Samarinda.",
+      "verificationRequired": true,
+      "verificationNote": "Verifikasi daftar tautan aplikasi layanan aktif dan struktur nomenklatur OPD terbaru (mis. Bapperida/Bappeda) langsung pada portal resmi sebelum finalisasi laporan."
+    },
+    {
+      "id": "REF-D02",
+      "category": "Dokumen Resmi Daerah",
+      "title": "Portal Dinas Komunikasi dan Informatika (Diskominfo) Kota Samarinda",
+      "publisher": "Diskominfo Kota Samarinda",
+      "year": "Aktif",
+      "url": "https://diskominfo.samarindakota.go.id",
+      "description": "Sumber informasi program Smart City Samarinda, layanan PPID, Call Center 112, SPBE, serta inisiatif Satu Data Kota Samarinda.",
+      "verificationRequired": true,
+      "verificationNote": "Slot verifikasi untuk mencocokkan nilai Indeks SPBE Kota Samarinda tahun terakhir dan daftar aplikasi eksisting yang terdaftar di Diskominfo."
+    },
+    {
+      "id": "REF-D03",
+      "category": "Dokumen Resmi Daerah",
+      "title": "Dokumen RPJMD, Renstra OPD & Perwali Arsitektur/Peta Rencana SPBE Kota Samarinda",
+      "publisher": "Bapperida & Bagian Organisasi / Diskominfo Kota Samarinda",
+      "year": "Slot Verifikasi Dokumen Terbaru",
+      "description": "Dokumen perencanaan pembangunan jangka menengah daerah dan regulasi internal SPBE yang menjadi landasan resmi prioritas program transformasi digital daerah.",
+      "verificationRequired": true,
+      "verificationNote": "Perlu melampirkan nomor Perda RPJMD / Perwali SPBE terbaru serta target tahun anggaran resmi jika digunakan untuk penyusunan dokumen kerja instansi."
+    },
+    {
+      "id": "REF-D04",
+      "category": "Dokumen Resmi Daerah",
+      "title": "Portal Satu Data & Layanan Mal Pelayanan Publik (MPP) Kota Samarinda",
+      "publisher": "Walidata Diskominfo & DPMPTSP Kota Samarinda",
+      "year": "Slot Verifikasi",
+      "description": "Referensi publikasi dataset sektoral daerah dan direktori jenis layanan terintegrasi pada Mal Pelayanan Publik Kota Samarinda.",
+      "verificationRequired": true,
+      "verificationNote": "Verifikasi jumlah dataset terpublikasi terkini dan daftar instansi/loket aktif di MPP Kota Samarinda dari sumber resmi terbaru."
+    }
+  ]
+}

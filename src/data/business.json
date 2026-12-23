@@ -1,0 +1,350 @@
+{
+  "sectionSummary": "Memetakan rantai nilai (Value Chain) layanan pemerintahan daerah Kota Samarinda serta peran 6 Organisasi Perangkat Daerah (OPD) kunci dalam ekosistem layanan publik, perencanaan, dan pengawasan.",
+  "valueChain": [
+    {
+      "id": "vc-dukcapil",
+      "code": "PB-01",
+      "name": "Pelayanan Kependudukan & Pencatatan Sipil",
+      "group": "primary",
+      "ownerOpdId": "disdukcapil",
+      "ownerOpdName": "Disdukcapil",
+      "summary": "Penerbitan dan pemutakhiran dokumen kependudukan (KTP-el, KK, Akta Kelahiran/Kematian, IKD) yang menjadi fondasi identitas warga Samarinda.",
+      "inputs": [
+        "Permohonan warga (daring/loket MPP/kecamatan)",
+        "Dokumen pendukung peristiwa kependudukan",
+        "Verifikasi biometrik & basis data SIAK Terpusat"
+      ],
+      "outputs": [
+        "Identitas Kependudukan Digital (IKD) & KTP-el",
+        "Kartu Keluarga & Akta bertanda tangan elektronik (TTE)",
+        "API Validasi NIK sebagai Single Source of Truth lintas OPD"
+      ],
+      "slaTarget": "Maksimal 1 hari kerja (layanan standar daring)",
+      "asIsChallenge": "Sebagian OPD masih meminta fotokopi fisik KTP/KK karena belum seluruh layanan daerah terhubung langsung ke hak akses validasi NIK.",
+      "toBeImprovement": "Verifikasi NIK otomatis berbasis API melalui SPLP dengan persetujuan akses resmi sehingga layanan menjadi paperless.",
+      "relatedApps": ["SIAK Terpusat & Layanan Online Disdukcapil", "Samarinda Super-Portal & MPP Digital"],
+      "relatedData": ["Data Kependudukan (NIK)", "Data Kartu Keluarga & Domisili"]
+    },
+    {
+      "id": "vc-perizinan",
+      "code": "PB-02",
+      "name": "Perizinan Berusaha & Non-Berusaha",
+      "group": "primary",
+      "ownerOpdId": "dpmptsp",
+      "ownerOpdName": "DPMPTSP",
+      "summary": "Penyelenggaraan perizinan berusaha berbasis risiko (OSS-RBA), PBG/SLF, serta perizinan non-berusaha melalui Mal Pelayanan Publik Kota Samarinda.",
+      "inputs": [
+        "Pengajuan NIB & izin usaha via OSS-RBA / Portal MPP",
+        "Rekomendasi teknis dari OPD sektor terkait",
+        "Validasi kesesuaian tata ruang (RDTR/GIS)"
+      ],
+      "outputs": [
+        "Nomor Induk Berusaha (NIB) & Sertifikat Standar",
+        "Dokumen Izin Non-Berusaha bertanda tangan elektronik",
+        "Data realisasi investasi & profil pelaku usaha daerah"
+      ],
+      "slaTarget": "1–5 hari kerja sesuai tingkat risiko usaha",
+      "asIsChallenge": "Koordinasi rekomendasi teknis antar OPD dinas teknis masih memerlukan pengiriman berkas terpisah yang memperlambat SLA izin.",
+      "toBeImprovement": "Workflow rekomendasi teknis lintas OPD terintegrasi langsung di Portal MPP & terhubung ke peta RDTR digital dan verifikasi pajak daerah.",
+      "relatedApps": ["OSS-RBA & SiCantik Cloud / Perizinan Daerah", "Samarinda Super-Portal & MPP Digital"],
+      "relatedData": ["Data Perizinan & Investasi", "Data Spasial RDTR & Persil"]
+    },
+    {
+      "id": "vc-pajak",
+      "code": "PB-03",
+      "name": "Pengelolaan Pajak & Retribusi Daerah",
+      "group": "primary",
+      "ownerOpdId": "bapenda-bpkad",
+      "ownerOpdName": "Bapenda / BPKAD",
+      "summary": "Pendataan objek pajak (PBB-P2, BPHTB, pajak hotel/restoran/hiburan), penetapan, pembayaran non-tunai, serta rekonsiliasi PAD secara transparan.",
+      "inputs": [
+        "Data objek & subjek pajak (terkait NIK/NIB & bidang tanah)",
+        "Pelaporan omzet / SPTPD wajib pajak",
+        "Transaksi pembayaran QRIS / Virtual Account Bank Daerah"
+      ],
+      "outputs": [
+        "SPPT / E-Billing & Bukti Lunas Pajak Digital",
+        "Rekonsiliasi penerimaan kas daerah (PAD) real-time",
+        "Konfirmasi Status Wajib Pajak (KSWP) untuk syarat perizinan"
+      ],
+      "slaTarget": "Verifikasi pembayaran real-time (< 5 menit via Host-to-Host)",
+      "asIsChallenge": "Pemutakhiran objek pajak dan pengecekan status kepatuhan pajak saat perizinan belum sepenuhnya tersinkronisasi otomatis.",
+      "toBeImprovement": "Integrasi penuh SIMPADA dengan data perizinan DPMPTSP, data spasial Bapperida, dan kanal pembayaran multi-bank secara real-time.",
+      "relatedApps": ["SIMPADA / E-PBB & Host-to-Host Bankaltimtara", "Samarinda Executive Command Center"],
+      "relatedData": ["Data Wajib Pajak & PBB-P2", "Data Transaksi & Realisasi PAD"]
+    },
+    {
+      "id": "vc-pengaduan",
+      "code": "PB-04",
+      "name": "Pengaduan & Aspirasi Masyarakat",
+      "group": "primary",
+      "ownerOpdId": "diskominfo",
+      "ownerOpdName": "Diskominfo",
+      "summary": "Penerimaan, disposisi otomatis, tindak lanjut, dan pemantauan kepuasan warga atas aduan layanan publik, infrastruktur, dan kedaruratan kota.",
+      "inputs": [
+        "Laporan warga via SP4N-LAPOR!, Call Center 112, WhatsApp & Portal",
+        "Koordinat lokasi kejadian (geotagging) & foto bukti",
+        "Kategori urusan & batas SLA tindak lanjut"
+      ],
+      "outputs": [
+        "Tiket aduan terdisposisi otomatis ke OPD penanggung jawab",
+        "Notifikasi progres penyelesaian transparan ke pelapor",
+        "Peta panas (heatmap) isu perkotaan untuk pimpinan daerah"
+      ],
+      "slaTarget": "Respon awal < 24 jam, penyelesaian sesuai klasifikasi (3–14 hari)",
+      "asIsChallenge": "Laporan warga tersebar di berbagai kanal (media sosial, WA OPD, SP4N-LAPOR!) sehingga pemantauan SLA lintas OPD sulit disatukan.",
+      "toBeImprovement": "Omnichannel ticketing terpusat terintegrasi SP4N-LAPOR! & 112 yang langsung masuk ke Dashboard Pimpinan berbasis peta GIS.",
+      "relatedApps": ["SP4N-LAPOR! & Kanal Aduan Samarinda 112", "Samarinda Executive Command Center"],
+      "relatedData": ["Data Pengaduan & Tiket Layanan", "Indeks Kepuasan Masyarakat (IKM)"]
+    },
+    {
+      "id": "vc-infrastruktur",
+      "code": "PB-05",
+      "name": "Layanan Infrastruktur & Penataan Ruang",
+      "group": "primary",
+      "ownerOpdId": "bapperida",
+      "ownerOpdName": "Bapperida (Koordinasi Lintas OPD)",
+      "summary": "Sinkronisasi pemanfaatan ruang kota, pengendalian banjir, jalan/drainase, dan aset infrastruktur publik berbasis data spasial terpadu.",
+      "inputs": [
+        "Peta dasar & RDTR Kota Samarinda",
+        "Usulan Musrenbang & aduan titik genangan/jalan rusak",
+        "Data inventaris aset infrastruktur daerah"
+      ],
+      "outputs": [
+        "Rekomendasi kesesuaian pemanfaatan ruang digital",
+        "Prioritas pembangunan infrastruktur berbasis bukti spasial",
+        "Lapisan peta infrastruktur terbuka pada Portal Satu Data"
+      ],
+      "slaTarget": "Sinkronisasi data spasial berkala setiap triwulan",
+      "asIsChallenge": "Data spasial antar OPD teknis memiliki format dan versi peta yang berbeda-beda sehingga menyulitkan analisis lintas sektor.",
+      "toBeImprovement": "Satu Peta Kota Samarinda (Geoportal terintegrasi Satu Data) sebagai referensi bersama perencanaan, perizinan, dan penanggulangan banjir.",
+      "relatedApps": ["Satu Data Kota Samarinda / CKAN-GIS", "SIPD-RI & E-Monev Daerah"],
+      "relatedData": ["Data Spasial / GIS & RDTR", "Data Infrastruktur & Titik Rawan Banjir"]
+    },
+    {
+      "id": "vc-perencanaan",
+      "code": "PS-01",
+      "name": "Perencanaan & Penganggaran Daerah",
+      "group": "supporting",
+      "ownerOpdId": "bapperida",
+      "ownerOpdName": "Bapperida / Bappeda",
+      "summary": "Penyusunan RPJMD, RKPD, KUA-PPAS, hingga evaluasi capaian kinerja pembangunan daerah yang selaras dengan penganggaran APBD.",
+      "inputs": [
+        "Data statistik sektoral Satu Data & usulan Musrenbang",
+        "Proyeksi pendapatan daerah (Bapenda/BPKAD)",
+        "Usulan program/kegiatan seluruh OPD"
+      ],
+      "outputs": [
+        "Dokumen RPJMD, RKPD & Renja OPD terdigitalisasi",
+        "Sinkronisasi program-anggaran pada SIPD-RI",
+        "Laporan evaluasi kinerja makro & SAKIP daerah"
+      ],
+      "slaTarget": "Tepat waktu sesuai siklus kalender perencanaan nasional",
+      "asIsChallenge": "Kompilasi data indikator kinerja dan usulan antar OPD masih membutuhkan rekonsiliasi manual dari berbagai spreadsheet terpisah.",
+      "toBeImprovement": "Integrasi indikator kinerja pembangunan dari Portal Satu Data & E-Monev langsung ke siklus perencanaan SIPD-RI dan Dashboard Pimpinan.",
+      "relatedApps": ["SIPD-RI & E-Monev Daerah", "Satu Data Kota Samarinda / CKAN-GIS"],
+      "relatedData": ["Data Indikator Pembangunan & RPJMD", "Data Realisasi APBD & Program"]
+    },
+    {
+      "id": "vc-tik",
+      "code": "PS-02",
+      "name": "Tata Kelola TIK, Data & Arsitektur SPBE",
+      "group": "supporting",
+      "ownerOpdId": "diskominfo",
+      "ownerOpdName": "Diskominfo",
+      "summary": "Pengelolaan infrastruktur Pusat Data, Jaringan Intra, standar interoperabilitas SPLP, keamanan informasi (CSIRT), dan clearance belanja TIK OPD.",
+      "inputs": [
+        "Usulan pengembangan aplikasi & infrastruktur OPD",
+        "Standar Arsitektur SPBE Nasional & regulasi BSSN",
+        "Log performa infrastruktur & insiden keamanan siber"
+      ],
+      "outputs": [
+        "Layanan API Gateway (SPLP), SSO & hosting terpusat",
+        "Rekomendasi teknis (clearance) mencegah duplikasi aplikasi",
+        "Operasional keamanan siber & indeks kematangan SPBE"
+      ],
+      "slaTarget": "Uptime layanan inti ≥ 99,5% & respon insiden siber < 2 jam",
+      "asIsChallenge": "Pengembangan aplikasi sektoral di masa lalu sering berjalan sendiri-sendiri di masing-masing OPD tanpa standar API bersama.",
+      "toBeImprovement": "Penerapan kebijakan moratorium aplikasi silo, manajemen API terpusat via SPLP, dan tata kelola infrastruktur hybrid cloud terpadu.",
+      "relatedApps": ["SPLP Kota Samarinda — API Gateway & SSO", "SRIKANDI & Tata Naskah Dinas Elektronik"],
+      "relatedData": ["Metadata Katalog Data & API Registry", "Log Audit Keamanan & Akses SSO"]
+    },
+    {
+      "id": "vc-pengawasan",
+      "code": "PS-03",
+      "name": "Pengawasan, Evaluasi & Audit Internal",
+      "group": "supporting",
+      "ownerOpdId": "inspektorat",
+      "ownerOpdName": "Inspektorat",
+      "summary": "Pengawasan penyelenggaraan pemerintahan daerah, reviu LKPD/RKPD, audit berbasis risiko, serta pemantauan tindak lanjut rekomendasi hasil pengawasan.",
+      "inputs": [
+        "Data realisasi anggaran, pengadaan & kinerja OPD",
+        "Laporan pengaduan indikasi penyimpangan (whistleblowing)",
+        "Jejak audit elektronik (audit trail) sistem informasi"
+      ],
+      "outputs": [
+        "Laporan Hasil Pengawasan (LHP) & Reviu SAKIP/SPBE",
+        "Monitoring Tindak Lanjut Hasil Pemeriksaan (TLHP) daring",
+        "Peningkatan kapabilitas APIP & mitigasi risiko korupsi"
+      ],
+      "slaTarget": "Pemantauan tindak lanjut rekomendasi secara berkelanjutan (real-time)",
+      "asIsChallenge": "Pengumpulan dokumen bukti dukung audit dari OPD masih dominan secara manual/berkas terpisah sehingga proses reviu memerlukan waktu lama.",
+      "toBeImprovement": "Akses read-only terotorisasi (continuous auditing) ke data keuangan, e-office SRIKANDI, dan pemantauan TLHP digital terintegrasi.",
+      "relatedApps": ["SIMWAS / E-Audit Inspektorat", "SRIKANDI & Tata Naskah Dinas Elektronik"],
+      "relatedData": ["Data Audit & Tindak Lanjut Pengawasan", "Log Transaksi & Kepatuhan SPBE"]
+    }
+  ],
+  "opds": [
+    {
+      "id": "diskominfo",
+      "shortName": "Diskominfo",
+      "fullName": "Dinas Komunikasi dan Informatika Kota Samarinda",
+      "roleLabel": "Pengelola TIK, Walidata & Koordinator SPBE",
+      "functions": ["Layanan Publik", "Perencanaan"],
+      "primaryFunction": "Layanan Publik",
+      "mandate": "Bertanggung jawab atas infrastruktur TIK, tata kelola SPBE, Walidata Satu Data Daerah, keamanan informasi, persandian, serta pengelolaan kanal informasi & pengaduan publik.",
+      "coreProcesses": [
+        "Pengelolaan Pusat Data, Jaringan Intra & SPLP",
+        "Koordinasi Walidata Satu Data Kota Samarinda",
+        "Pengelolaan Portal Resmi, PPID, 112 & SP4N-LAPOR!"
+      ],
+      "managedData": [
+        "Katalog Metadata & Portal Satu Data Daerah",
+        "Data Pengaduan Masyarakat & Layanan Informasi Publik",
+        "Data Inventaris Aset TIK & Log Keamanan Siber"
+      ],
+      "keyApplications": [
+        "SPLP Kota Samarinda (API Gateway & SSO)",
+        "Satu Data Kota Samarinda",
+        "SP4N-LAPOR! & Samarinda 112",
+        "SRIKANDI (E-Office)"
+      ],
+      "spbeRole": "Koordinator Teknis Arsitektur SPBE & Walidata Daerah"
+    },
+    {
+      "id": "disdukcapil",
+      "shortName": "Disdukcapil",
+      "fullName": "Dinas Kependudukan dan Pencatatan Sipil",
+      "roleLabel": "Layanan Kependudukan & Master NIK",
+      "functions": ["Layanan Publik"],
+      "primaryFunction": "Layanan Publik",
+      "mandate": "Menyelenggarakan pendaftaran penduduk, pencatatan sipil, pengelolaan informasi administrasi kependudukan, serta penyediaan hak akses pemanfaatan data kependudukan bagi OPD.",
+      "coreProcesses": [
+        "Penerbitan KTP-el, KK, KIA & Identitas Kependudukan Digital",
+        "Pencatatan Akta Kelahiran, Perkawinan & Kematian",
+        "Fasilitasi perjanjian pemanfaatan data NIK lintas OPD"
+      ],
+      "managedData": [
+        "Master Data Kependudukan (NIK — Single Source of Truth)",
+        "Data Kartu Keluarga & Mutasi Domisili",
+        "Data Agregat Demografi per Kecamatan/Kelurahan"
+      ],
+      "keyApplications": [
+        "SIAK Terpusat (Aplikasi Nasional Kemendagri)",
+        "Layanan Online Disdukcapil Samarinda",
+        "Integrasi Portal MPP Digital"
+      ],
+      "spbeRole": "Produsen Data Induk Kependudukan (Single Source of Truth)"
+    },
+    {
+      "id": "dpmptsp",
+      "shortName": "DPMPTSP",
+      "fullName": "Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu",
+      "roleLabel": "Perizinan Berusaha & Mal Pelayanan Publik",
+      "functions": ["Layanan Publik"],
+      "primaryFunction": "Layanan Publik",
+      "mandate": "Menyelenggarakan pelayanan perizinan berusaha berbasis risiko, perizinan non-berusaha, pengelolaan Mal Pelayanan Publik (MPP), serta fasilitasi promosi dan realisasi investasi Kota Samarinda.",
+      "coreProcesses": [
+        "Pelayanan Perizinan Berusaha (OSS-RBA) & Non-Berusaha",
+        "Orkestrasi layanan lintas instansi di Mal Pelayanan Publik",
+        "Pemantauan realisasi investasi & pengawasan perizinan"
+      ],
+      "managedData": [
+        "Data NIB, Pelaku Usaha & Izin Operasional",
+        "Data Realisasi Penanaman Modal (PMDN/PMA)",
+        "Data Antrean & Indeks Kepuasan Layanan MPP"
+      ],
+      "keyApplications": [
+        "OSS-RBA (Nasional)",
+        "SiCantik Cloud / Aplikasi Perizinan Daerah",
+        "Portal MPP Digital Kota Samarinda"
+      ],
+      "spbeRole": "Penyelenggara Layanan Perizinan & Orkestrator MPP"
+    },
+    {
+      "id": "bapenda-bpkad",
+      "shortName": "Bapenda / BPKAD",
+      "fullName": "Badan Pendapatan Daerah & Badan Pengelolaan Keuangan dan Aset Daerah",
+      "roleLabel": "Pendapatan, Pajak, Keuangan & Aset Daerah",
+      "functions": ["Layanan Publik", "Perencanaan"],
+      "primaryFunction": "Perencanaan",
+      "mandate": "Mengelola pemungutan pajak dan retribusi daerah (Bapenda) serta penatausahaan APBD, perbendaharaan, akuntansi, pelaporan keuangan, dan pengelolaan barang milik daerah (BPKAD).",
+      "coreProcesses": [
+        "Pendataan, penetapan & penagihan Pajak Daerah (PBB-P2, BPHTB, dll.)",
+        "Penatausahaan APBD, SP2D & akuntansi keuangan daerah",
+        "Pengelolaan dan inventarisasi Barang Milik Daerah (BMD)"
+      ],
+      "managedData": [
+        "Data Wajib Pajak, Objek PBB-P2 & Status Kepatuhan (KSWP)",
+        "Data Realisasi Pendapatan (PAD) & Belanja APBD",
+        "Data Inventaris Aset & Barang Milik Daerah"
+      ],
+      "keyApplications": [
+        "SIMPADA / E-PBB & Host-to-Host Bankaltimtara",
+        "SIPD-RI (Modul Penatausahaan Keuangan)",
+        "Sistem Pengelolaan BMD / Aset Daerah"
+      ],
+      "spbeRole": "Produsen Data Fiskal, Pajak & Keuangan Daerah"
+    },
+    {
+      "id": "bapperida",
+      "shortName": "Bapperida / Bappeda",
+      "fullName": "Badan Perencanaan Pembangunan, Riset dan Inovasi Daerah",
+      "roleLabel": "Perencanaan Pembangunan, Riset & Data Spasial",
+      "functions": ["Perencanaan"],
+      "primaryFunction": "Perencanaan",
+      "mandate": "Menyusun perencanaan pembangunan jangka panjang, menengah, dan tahunan (RPJPD/RPJMD/RKPD), mengoordinasikan riset & inovasi daerah, serta pembinaan penyelenggaraan Satu Data di sisi perencanaan.",
+      "coreProcesses": [
+        "Penyusunan RPJMD, RKPD & Musrenbang Digital",
+        "Pengendalian, monitoring & evaluasi capaian indikator makro",
+        "Koordinasi perencanaan tata ruang & riset inovasi daerah"
+      ],
+      "managedData": [
+        "Data Indikator Kinerja Pembangunan & RPJMD",
+        "Data Spasial Perencanaan Wilayah & RDTR",
+        "Data Usulan Musrenbang & Riset Inovasi Daerah"
+      ],
+      "keyApplications": [
+        "SIPD-RI (Modul Perencanaan Pembangunan)",
+        "E-Monev & SAKIP Perencanaan Daerah",
+        "Geoportal / Integrasi Satu Data Samarinda"
+      ],
+      "spbeRole": "Koordinator Sekretariat Satu Data & Perencanaan SPBE"
+    },
+    {
+      "id": "inspektorat",
+      "shortName": "Inspektorat",
+      "fullName": "Inspektorat Daerah Kota Samarinda",
+      "roleLabel": "Pengawasan Internal & Audit SPBE",
+      "functions": ["Pengawasan"],
+      "primaryFunction": "Pengawasan",
+      "mandate": "Melaksanakan pembinaan dan pengawasan penyelenggaraan urusan pemerintahan daerah, reviu dokumen keuangan/perencanaan, audit kepatuhan, serta evaluasi internal penerapan SPBE.",
+      "coreProcesses": [
+        "Audit berbasis risiko terhadap program & keuangan OPD",
+        "Reviu RKPD, LKPD & Evaluasi SAKIP/SPBE internal",
+        "Pemantauan Tindak Lanjut Hasil Pemeriksaan (TLHP)"
+      ],
+      "managedData": [
+        "Data Program Kerja Pengawasan Tahunan (PKPT)",
+        "Data Temuan Audit & Status Tindak Lanjut (TLHP)",
+        "Data Matriks Risiko & Whistleblowing System"
+      ],
+      "keyApplications": [
+        "SIMWAS / E-Audit Inspektorat",
+        "SRIKANDI (Persuratan Pengawasan)",
+        "Dashboard Monitoring Kepatuhan & TLHP"
+      ],
+      "spbeRole": "Aparat Pengawasan Intern Pemerintah (APIP) & Auditor Kepatuhan"
+    }
+  ]
+}

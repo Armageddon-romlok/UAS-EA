@@ -1,0 +1,312 @@
+{
+  "sectionSummary": "Peta keterkaitan Master Data lintas OPD berbasis prinsip Satu Data Indonesia (Perpres 39/2019) dengan NIK sebagai Single Source of Truth, dilengkapi katalog data yang dapat dicari dan difilter.",
+  "hubName": "Portal Satu Data & SPLP Kota Samarinda",
+  "hubSubtitle": "Walidata: Diskominfo • Standar Metadata, Kode Referensi & Interoperabilitas API",
+  "masterDomains": [
+    {
+      "id": "md-kependudukan",
+      "code": "MD-01",
+      "name": "Data Kependudukan",
+      "shortName": "Kependudukan (NIK)",
+      "stewardOpd": "Disdukcapil",
+      "isSingleSourceOfTruth": true,
+      "keyIdentifier": "NIK (16 digit) & No. KK",
+      "status": "Terintegrasi",
+      "description": "Basis data induk kependudukan yang menjadi referensi tunggal (Single Source of Truth) untuk verifikasi identitas warga pada perizinan, perpajakan, bantuan sosial, dan pengaduan publik.",
+      "sharedEntities": [
+        "Identitas Penduduk (NIK terverifikasi)",
+        "Susunan Kartu Keluarga & Domisili",
+        "Agregat Demografi per Kelurahan/Kecamatan"
+      ],
+      "consumingOpds": ["DPMPTSP", "Bapenda / BPKAD", "Diskominfo", "Bapperida"],
+      "standards": "Permendagri Pemanfaatan Data Kependudukan & UU No. 27/2022 (PDP)"
+    },
+    {
+      "id": "md-perizinan",
+      "code": "MD-02",
+      "name": "Data Perizinan & Investasi",
+      "shortName": "Perizinan & Investasi",
+      "stewardOpd": "DPMPTSP",
+      "keyIdentifier": "NIB & ID Izin Daerah",
+      "status": "Parsial",
+      "description": "Mencakup profil pelaku usaha, izin berusaha (OSS-RBA), izin non-berusaha, serta realisasi penanaman modal yang terhubung dengan validasi NIK, RDTR spasial, dan kepatuhan pajak.",
+      "sharedEntities": [
+        "Profil Pelaku Usaha & NIB",
+        "Status Izin Usaha & PBG/SLF",
+        "Realisasi Investasi (PMDN/PMA)"
+      ],
+      "consumingOpds": ["Bapenda / BPKAD", "Bapperida", "Inspektorat", "Diskominfo"],
+      "standards": "Skema API OSS-RBA BKPM & Klasifikasi KBLI 2020"
+    },
+    {
+      "id": "md-pajak",
+      "code": "MD-03",
+      "name": "Data Pajak & Retribusi Daerah",
+      "shortName": "Pajak & Retribusi",
+      "stewardOpd": "Bapenda / BPKAD",
+      "keyIdentifier": "NPWPD & NOP (PBB-P2)",
+      "status": "Parsial",
+      "description": "Data subjek dan objek pajak daerah (PBB-P2, BPHTB, pajak barang & jasa tertentu), retribusi, serta status kepatuhan wajib pajak yang mendukung optimalisasi PAD.",
+      "sharedEntities": [
+        "Master Wajib Pajak (NPWPD) & NOP",
+        "Konfirmasi Status Wajib Pajak (KSWP)",
+        "Realisasi Penerimaan PAD & Rekonsiliasi Kas"
+      ],
+      "consumingOpds": ["DPMPTSP", "Bapperida", "Inspektorat"],
+      "standards": "UU HKPD No. 1/2022 & Standar Akuntansi Pemerintahan (SAP)"
+    },
+    {
+      "id": "md-spasial",
+      "code": "MD-04",
+      "name": "Data Spasial / GIS & Infrastruktur",
+      "shortName": "Spasial / GIS",
+      "stewardOpd": "Bapperida & Diskominfo",
+      "keyIdentifier": "Kode Wilayah Kemendagri & Koordinat WGS84",
+      "status": "Belum Terintegrasi",
+      "description": "Lapisan peta tematik Kota Samarinda meliputi RDTR, persil lahan, jaringan jalan, drainase, titik rawan banjir, serta sebaran fasilitas umum dalam standar Kebijakan Satu Peta.",
+      "sharedEntities": [
+        "Peta RDTR & Zonasi Pemanfaatan Ruang",
+        "Peta Persil Bidang Tanah & NJOP",
+        "Layer Infrastruktur Jalan, Drainase & Titik Banjir"
+      ],
+      "consumingOpds": ["DPMPTSP", "Bapenda / BPKAD", "Diskominfo", "OPD Teknis"],
+      "standards": "OGC WMS/WFS, GeoJSON & Kebijakan Satu Peta (BIG)"
+    },
+    {
+      "id": "md-pengaduan",
+      "code": "MD-05",
+      "name": "Data Pengaduan & Layanan Publik",
+      "shortName": "Pengaduan & Layanan",
+      "stewardOpd": "Diskominfo",
+      "keyIdentifier": "ID Tiket Aduan & Kode Layanan SPBE",
+      "status": "Parsial",
+      "description": "Agregasi tiket pengaduan warga (SP4N-LAPOR!, 112, portal kota), status penyelesaian SLA antar OPD, serta survei Indeks Kepuasan Masyarakat (IKM).",
+      "sharedEntities": [
+        "Tiket Pengaduan Warga & Geotagging Lokasi",
+        "Metrik SLA Tindak Lanjut per OPD",
+        "Indeks Kepuasan Masyarakat (IKM)"
+      ],
+      "consumingOpds": ["Bapperida", "Inspektorat", "DPMPTSP", "Pimpinan Daerah"],
+      "standards": "Standar API SP4N-LAPOR! KemenPANRB & Metadata Satu Data"
+    }
+  ],
+  "integrationFlows": [
+    {
+      "id": "fl-1",
+      "from": "md-kependudukan",
+      "to": "md-perizinan",
+      "label": "Validasi NIK Pemohon Izin",
+      "protocol": "REST API (SPLP)"
+    },
+    {
+      "id": "fl-2",
+      "from": "md-kependudukan",
+      "to": "md-pajak",
+      "label": "Pemadanan NIK & NPWPD",
+      "protocol": "REST API (SPLP)"
+    },
+    {
+      "id": "fl-3",
+      "from": "md-spasial",
+      "to": "md-perizinan",
+      "label": "Cek Kesesuaian Zonasi RDTR",
+      "protocol": "OGC WFS / GeoJSON"
+    },
+    {
+      "id": "fl-4",
+      "from": "md-pajak",
+      "to": "md-perizinan",
+      "label": "Status KSWP (Syarat Izin)",
+      "protocol": "REST API (SPLP)"
+    },
+    {
+      "id": "fl-5",
+      "from": "md-pengaduan",
+      "to": "md-spasial",
+      "label": "Geotagging Titik Masalah Kota",
+      "protocol": "Webhook / GeoJSON"
+    }
+  ],
+  "catalog": [
+    {
+      "id": "DC-001",
+      "entityName": "Master Penduduk & Validasi NIK",
+      "domainId": "md-kependudukan",
+      "domainName": "Data Kependudukan",
+      "ownerOpd": "Disdukcapil",
+      "sourceSystem": "SIAK Terpusat",
+      "format": "REST JSON (Hak Akses Terbatas)",
+      "updateFrequency": "Real-time",
+      "integrationStatus": "Terintegrasi",
+      "sensitivity": "Rahasia/Pribadi",
+      "description": "Referensi identitas kependudukan berbasis NIK yang diakses melalui mekanisme verifikasi (match/no-match) untuk layanan publik.",
+      "keyAttributes": ["nik", "no_kk", "nama_lengkap", "kode_kecamatan", "kode_kelurahan", "status_aktif"],
+      "consumers": ["DPMPTSP (MPP)", "Bapenda", "Diskominfo (SSO Warga)"]
+    },
+    {
+      "id": "DC-002",
+      "entityName": "Agregat Demografi per Kelurahan",
+      "domainId": "md-kependudukan",
+      "domainName": "Data Kependudukan",
+      "ownerOpd": "Disdukcapil",
+      "sourceSystem": "SIAK / DKB Semesteran",
+      "format": "CSV / JSON / API",
+      "updateFrequency": "Semesteran",
+      "integrationStatus": "Terintegrasi",
+      "sensitivity": "Publik",
+      "description": "Statistik agregat jumlah penduduk berdasarkan usia, jenis kelamin, pendidikan, dan wilayah administrasi untuk perencanaan pembangunan.",
+      "keyAttributes": ["kode_wilayah", "periode_dkb", "jumlah_penduduk", "kelompok_usia", "jenis_kelamin"],
+      "consumers": ["Bapperida", "Portal Satu Data", "Dashboard Pimpinan"]
+    },
+    {
+      "id": "DC-003",
+      "entityName": "Data Pelaku Usaha & NIB",
+      "domainId": "md-perizinan",
+      "domainName": "Data Perizinan & Investasi",
+      "ownerOpd": "DPMPTSP",
+      "sourceSystem": "OSS-RBA & SiCantik Cloud",
+      "format": "REST JSON / XLSX",
+      "updateFrequency": "Harian",
+      "integrationStatus": "Parsial",
+      "sensitivity": "Terbatas",
+      "description": "Daftar entitas usaha terdaftar di Kota Samarinda beserta kode KBLI, skala usaha, lokasi, dan status sertifikat standar.",
+      "keyAttributes": ["nib", "nama_usaha", "kbli", "skala_risiko", "nik_penanggung_jawab", "alamat_usaha"],
+      "consumers": ["Bapenda (Potensi Pajak)", "Bapperida", "Inspektorat"]
+    },
+    {
+      "id": "DC-004",
+      "entityName": "Realisasi Investasi Daerah (LKPM)",
+      "domainId": "md-perizinan",
+      "domainName": "Data Perizinan & Investasi",
+      "ownerOpd": "DPMPTSP",
+      "sourceSystem": "OSS-RBA (Modul LKPM)",
+      "format": "CSV / JSON",
+      "updateFrequency": "Triwulanan",
+      "integrationStatus": "Parsial",
+      "sensitivity": "Publik",
+      "description": "Rekapitulasi capaian realisasi investasi PMDN dan PMA berdasarkan sektor ekonomi dan kecamatan di Kota Samarinda.",
+      "keyAttributes": ["triwulan", "sektor_usaha", "jenis_modal", "nilai_investasi_idr", "serapan_tenaga_kerja"],
+      "consumers": ["Bapperida", "Dashboard Pimpinan", "Portal Satu Data"]
+    },
+    {
+      "id": "DC-005",
+      "entityName": "Master Wajib Pajak & Objek PBB-P2",
+      "domainId": "md-pajak",
+      "domainName": "Data Pajak & Retribusi Daerah",
+      "ownerOpd": "Bapenda / BPKAD",
+      "sourceSystem": "SIMPADA & SISMIOP/E-PBB",
+      "format": "PostgreSQL / REST JSON",
+      "updateFrequency": "Harian",
+      "integrationStatus": "Parsial",
+      "sensitivity": "Rahasia/Pribadi",
+      "description": "Basis data Nomor Pokok Wajib Pajak Daerah (NPWPD) dan Nomor Objek Pajak (NOP) termasuk status kepatuhan KSWP.",
+      "keyAttributes": ["npwpd", "nop", "nik_wajib_pajak", "jenis_pajak", "nilai_njop", "status_kswp"],
+      "consumers": ["DPMPTSP (Syarat Izin)", "BPKAD", "Inspektorat"]
+    },
+    {
+      "id": "DC-006",
+      "entityName": "Realisasi PAD & Penyerapan APBD",
+      "domainId": "md-pajak",
+      "domainName": "Data Pajak & Retribusi Daerah",
+      "ownerOpd": "Bapenda / BPKAD",
+      "sourceSystem": "SIPD-RI & Host-to-Host Bank",
+      "format": "REST JSON / CSV",
+      "updateFrequency": "Harian / Real-time",
+      "integrationStatus": "Terintegrasi",
+      "sensitivity": "Terbatas",
+      "description": "Ringkasan realisasi penerimaan pajak, retribusi, serta serapan anggaran belanja per OPD untuk monitoring fiskal eksekutif.",
+      "keyAttributes": ["tahun_anggaran", "kode_rekening", "kode_opd", "pagu_anggaran", "realisasi_idr", "persentase"],
+      "consumers": ["Dashboard Pimpinan", "Bapperida", "Inspektorat"]
+    },
+    {
+      "id": "DC-007",
+      "entityName": "Peta RDTR & Zonasi Tata Ruang",
+      "domainId": "md-spasial",
+      "domainName": "Data Spasial / GIS & Infrastruktur",
+      "ownerOpd": "Bapperida / Bappeda",
+      "sourceSystem": "Geoportal / QGIS Server",
+      "format": "GeoJSON / OGC WMS-WFS / SHP",
+      "updateFrequency": "Tahunan / Revisi Perda",
+      "integrationStatus": "Belum Terintegrasi",
+      "sensitivity": "Publik",
+      "description": "Peta Rencana Detail Tata Ruang Kota Samarinda yang menentukan peruntukan zona komersial, permukiman, ruang terbuka hijau, dan industri.",
+      "keyAttributes": ["id_zona", "kode_zonasi", "peruntukan", "geom_polygon", "peraturan_terkait"],
+      "consumers": ["DPMPTSP (KKPR)", "Bapenda (ZNT)", "Portal Satu Data"]
+    },
+    {
+      "id": "DC-008",
+      "entityName": "Layer Infrastruktur Drainase & Titik Banjir",
+      "domainId": "md-spasial",
+      "domainName": "Data Spasial / GIS & Infrastruktur",
+      "ownerOpd": "Bapperida / Bappeda",
+      "sourceSystem": "Inventaris Spasial Lintas OPD",
+      "format": "GeoJSON / PostGIS",
+      "updateFrequency": "Bulanan",
+      "integrationStatus": "Belum Terintegrasi",
+      "sensitivity": "Publik",
+      "description": "Pemetaan jaringan sungai, drainase primer/sekunder, serta riwayat titik genangan air di Kota Samarinda untuk prioritas penanganan banjir.",
+      "keyAttributes": ["id_segmen", "nama_lokasi", "tingkat_kerawanan", "geom_point_line", "status_penanganan"],
+      "consumers": ["Dashboard Pimpinan", "Diskominfo (112)", "OPD Teknis"]
+    },
+    {
+      "id": "DC-009",
+      "entityName": "Tiket Pengaduan Masyarakat & SLA",
+      "domainId": "md-pengaduan",
+      "domainName": "Data Pengaduan & Layanan Publik",
+      "ownerOpd": "Diskominfo",
+      "sourceSystem": "SP4N-LAPOR! & Samarinda 112",
+      "format": "REST JSON / Webhook",
+      "updateFrequency": "Real-time",
+      "integrationStatus": "Parsial",
+      "sensitivity": "Terbatas",
+      "description": "Catatan laporan masyarakat lintas kanal lengkap dengan kategori urusan, koordinat lokasi, OPD tujuan, dan durasi penyelesaian.",
+      "keyAttributes": ["ticket_id", "kanal_sumber", "kategori", "opd_disposisi", "status_sla", "koordinat_lat_lng"],
+      "consumers": ["Seluruh OPD", "Dashboard Pimpinan", "Inspektorat"]
+    },
+    {
+      "id": "DC-010",
+      "entityName": "Indeks Kepuasan Masyarakat (IKM) Layanan",
+      "domainId": "md-pengaduan",
+      "domainName": "Data Pengaduan & Layanan Publik",
+      "ownerOpd": "Diskominfo",
+      "sourceSystem": "Portal MPP & Survei Digital",
+      "format": "CSV / JSON",
+      "updateFrequency": "Triwulanan",
+      "integrationStatus": "Parsial",
+      "sensitivity": "Publik",
+      "description": "Skor evaluasi kualitas pelayanan publik berdasarkan 9 unsur PermenPANRB pada masing-masing loket layanan dan OPD.",
+      "keyAttributes": ["kode_opd", "kode_layanan", "periode", "jumlah_responden", "skor_ikm", "mutu_pelayanan"],
+      "consumers": ["DPMPTSP", "Bapperida", "Dashboard Pimpinan"]
+    },
+    {
+      "id": "DC-011",
+      "entityName": "Indikator Kinerja Pembangunan (RPJMD/RKPD)",
+      "domainId": "md-spasial",
+      "domainName": "Data Perencanaan & Pembangunan",
+      "ownerOpd": "Bapperida / Bappeda",
+      "sourceSystem": "SIPD-RI & E-Monev",
+      "format": "REST JSON / XLSX",
+      "updateFrequency": "Triwulanan",
+      "integrationStatus": "Parsial",
+      "sensitivity": "Publik",
+      "description": "Capaian indikator kinerja utama (IKU) dan target program prioritas daerah yang menjadi acuan evaluasi SAKIP Kota Samarinda.",
+      "keyAttributes": ["kode_iku", "nama_indikator", "target_tahunan", "realisasi", "opd_pengampu", "tahun"],
+      "consumers": ["Inspektorat", "Dashboard Pimpinan", "Portal Satu Data"]
+    },
+    {
+      "id": "DC-012",
+      "entityName": "Matriks Temuan Audit & Status TLHP",
+      "domainId": "md-pengaduan",
+      "domainName": "Data Pengawasan & Tata Kelola",
+      "ownerOpd": "Inspektorat",
+      "sourceSystem": "SIMWAS / E-Audit",
+      "format": "Encrypted JSON / PDF TTE",
+      "updateFrequency": "Berkala sesuai PKPT",
+      "integrationStatus": "Belum Terintegrasi",
+      "sensitivity": "Rahasia/Pribadi",
+      "description": "Rekapitulasi rekomendasi hasil pengawasan internal (APIP) dan eksternal beserta progres penyelesaian oleh OPD terkait.",
+      "keyAttributes": ["id_lhp", "kode_opd", "kategori_temuan", "nilai_rekomendasi", "status_tlhp", "batas_waktu"],
+      "consumers": ["Pimpinan Daerah", "Bapperida", "BPKAD"]
+    }
+  ]
+}

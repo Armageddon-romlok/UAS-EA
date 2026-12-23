@@ -1,0 +1,108 @@
+{
+  "organization": "Pemerintah Kota Samarinda",
+  "region": "Kota Samarinda, Provinsi Kalimantan Timur",
+  "title": "Enterprise Architecture (EA) Portal",
+  "subtitle": "Perancangan Arsitektur Pemerintahan Digital Terpadu berbasis TOGAF ADM & SPBE untuk Transformasi Smart City Kota Samarinda",
+  "academicTag": "Dokumen Presentasi Digital • Evaluasi Akademik Enterprise Architecture",
+  "badges": [
+    "TOGAF ADM",
+    "SPBE — Perpres 95/2018",
+    "Satu Data Indonesia"
+  ],
+  "disclaimer": "Catatan Pemodelan Akademik: Sebagian detail kondisi As-Is, jumlah aplikasi operasional, serta indikator target merupakan pemodelan konseptual berbasis referensi publik untuk keperluan kajian akademik Enterprise Architecture. Seluruh entitas tersimpan terstruktur pada berkas data JSON sehingga mudah disesuaikan dengan dokumen resmi terbaru Pemkot Samarinda.",
+  "kpis": [
+    {
+      "id": "kpi-domains",
+      "label": "Domain Arsitektur EA",
+      "value": "4 Domain",
+      "subtext": "Bisnis, Data, Aplikasi & Teknologi (TOGAF Phase B–D)",
+      "accent": "blue"
+    },
+    {
+      "id": "kpi-opds",
+      "label": "OPD Strategis Dipetakan",
+      "value": "6 OPD Inti",
+      "subtext": "Mewakili Layanan Publik, Perencanaan & Pengawasan",
+      "accent": "indigo"
+    },
+    {
+      "id": "kpi-apps",
+      "label": "Konsolidasi Aplikasi Utama",
+      "value": "18 → 11",
+      "subtext": "As-Is terfragmentasi menuju To-Be terintegrasi SPLP",
+      "accent": "emerald"
+    },
+    {
+      "id": "kpi-roadmap",
+      "label": "Tahapan Roadmap Migrasi",
+      "value": "4 Fase",
+      "subtext": "Implementasi bertahap 2026–2030 (16 Milestone)",
+      "accent": "amber"
+    }
+  ],
+  "vision": {
+    "statement": "Mewujudkan tata kelola pemerintahan Kota Samarinda yang cerdas, bersih, transparan, dan terintegrasi melalui interoperabilitas data lintas OPD, pelayanan publik berbasis kanal tunggal (Smart City & Mal Pelayanan Publik Digital), serta ketahanan infrastruktur SPBE yang berkelanjutan.",
+    "pillars": [
+      {
+        "title": "Pelayanan Publik Terpadu (Citizen-Centric)",
+        "description": "Menyatukan layanan kependudukan, perizinan, pajak, dan pengaduan masyarakat dalam satu gerbang layanan (Super-Portal & MPP Digital) dengan konsep Single Sign-On (SSO)."
+      },
+      {
+        "title": "Satu Data Kota Samarinda",
+        "description": "Menjadikan NIK dan kode wilayah standar sebagai referensi tunggal (Single Source of Truth) untuk menghilangkan duplikasi input dan mempercepat pengambilan keputusan berbasis data."
+      },
+      {
+        "title": "Interoperabilitas via SPLP & Infrastruktur Andal",
+        "description": "Mengganti integrasi manual/silo antar OPD dengan Sistem Penghubung Layanan Pemerintah (API Gateway) yang aman di atas jaringan intra pemerintah dan Hybrid Cloud / PDN."
+      }
+    ]
+  },
+  "scope": {
+    "summary": "Perancangan Enterprise Architecture ini mencakup pemetaan kondisi saat ini (As-Is), arsitektur target (To-Be), analisis kesenjangan (Gap Analysis), dan peta jalan migrasi (Roadmap 2026–2030) pada 6 OPD strategis di lingkungan Pemerintah Kota Samarinda.",
+    "items": [
+      "Penyelarasan proses bisnis inti layanan publik & tata kelola internal (TOGAF Phase B).",
+      "Perancangan keterkaitan Master Data lintas OPD sesuai prinsip Satu Data Indonesia (TOGAF Phase C — Data).",
+      "Rasionalisasi & integrasi portofolio aplikasi OPD ke arsitektur berbasis SPLP & Aplikasi Umum Nasional (TOGAF Phase C — Application).",
+      "Standarisasi 5 lapisan infrastruktur TIK, jaringan intra, komputasi hybrid/PDN, dan keamanan siber (TOGAF Phase D).",
+      "Penyusunan Gap Analysis terukur & tahapan Roadmap migrasi 2026–2030 (TOGAF Phase E & F)."
+    ]
+  },
+  "frameworkAlignment": [
+    {
+      "togafPhase": "Preliminary & Phase A (Architecture Vision)",
+      "spbeDomain": "Kebijakan & Tata Kelola SPBE",
+      "deliverable": "Visi Transformasi Digital, Ruang Lingkup OPD & KPI Strategis",
+      "status": "Dipetakan di Ringkasan Eksekutif"
+    },
+    {
+      "togafPhase": "Phase B (Business Architecture)",
+      "spbeDomain": "Domain Proses Bisnis & Layanan SPBE",
+      "deliverable": "Value Chain Pemkot Samarinda & Direktori 6 OPD Strategis",
+      "status": "8 Proses Bisnis & 6 OPD"
+    },
+    {
+      "togafPhase": "Phase C (Data Architecture)",
+      "spbeDomain": "Domain Data & Informasi (Satu Data)",
+      "deliverable": "Peta Master Data Lintas OPD & Katalog Data Terstandardisasi",
+      "status": "5 Master Domain & 12 Entitas"
+    },
+    {
+      "togafPhase": "Phase C (Application Architecture)",
+      "spbeDomain": "Domain Aplikasi SPBE",
+      "deliverable": "Perbandingan As-Is vs To-Be & Diagram Portofolio Terintegrasi SPLP",
+      "status": "11 Kelompok Aplikasi Target"
+    },
+    {
+      "togafPhase": "Phase D (Technology Architecture)",
+      "spbeDomain": "Domain Infrastruktur & Keamanan SPBE",
+      "deliverable": "Arsitektur 5 Lapisan Kanal, Jaringan, Platform, Komputasi & Siber",
+      "status": "5 Layer & 16 Komponen"
+    },
+    {
+      "togafPhase": "Phase E & F (Opportunities & Migration)",
+      "spbeDomain": "Peta Rencana SPBE Daerah",
+      "deliverable": "Matriks Gap Analysis 4 Domain & Roadmap Implementasi 2026–2030",
+      "status": "12 Gap & 4 Fase (16 Milestone)"
+    }
+  ]
+}
