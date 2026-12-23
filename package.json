@@ -2,7 +2,7 @@
   "name": "ea",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://armageddon-romlok.github.io/Enterprise-Architecture/",
+  "homepage": "https://armageddon-romlok.github.io/UAS-EA/",
   "type": "module",
   "scripts": {
     "dev": "vite",

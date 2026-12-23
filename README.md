@@ -4,7 +4,7 @@ Portal web interaktif bergaya *modern gov-tech dashboard* sebagai dokumen presen
 
 ## Demo Live (GitHub Pages)
 Setelah GitHub Pages diaktifkan pada repositori ini, aplikasi dapat diakses di:
-**https://armageddon-romlok.github.io/Enterprise-Architecture/**
+**https://armageddon-romlok.github.io/UAS-EA/**
 
 ## Cakupan Portal
 - **Ringkasan Eksekutif (Overview):** Hero section, KPI arsitektur, visi transformasi digital Smart City, ruang lingkup, dan matriks penyelarasan TOGAF ADM ↔ SPBE.
